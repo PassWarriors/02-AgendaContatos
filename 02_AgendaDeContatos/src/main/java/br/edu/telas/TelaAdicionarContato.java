@@ -1,36 +1,21 @@
 package br.edu.telas;
 
+import br.edu.ModelosDeClasse.JanelaBase;
 import br.edu.modelo.*;
 import br.edu.telas.*;
 
 
-public class TelaAdicionarContato extends javax.swing.JFrame {
+public class TelaAdicionarContato extends JanelaBase {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaAdicionarContato.class.getName());
     private TelaPrincipal TelaPrin;
-       
+      
+    // CONSTRUTOR
     public TelaAdicionarContato(TelaPrincipal TelaPrin) {
-        
         this.TelaPrin = TelaPrin;
-        
-        // INICIAR COMPONENTES, UTIL
+        super("Agenda de Contatos - Adicionar Contato ");
         initComponents();
-        
-        // DEFINE O TITULO DA JANELA
-        this.setTitle("SafeVault IFCE - Gerenciador de Senhas");
-        
-        // DEFINIR UM ICONE PARA A JANELA
-        this.setIconImage(null); // POR ENQUANTO ESTÁ NULO POIS NÃO TEM IMAGEM
-        
-        // CENTRALIZAR A JANELA
-        this.setLocationRelativeTo(null);
-        
-        // DEFINIR QUE O X FECHA A JANELA
-        this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        
-        // NÃO PERMITE REDIMENSIONAR A TELA
-        this.setResizable(false);
-        
+   
         // TORNA A JANELA VISÍVEL
         this.setVisible(true);
     }
@@ -49,7 +34,7 @@ public class TelaAdicionarContato extends javax.swing.JFrame {
         BotaoCancelar = new javax.swing.JButton();
         BotaoSalvar = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("Novo Contato");
 
@@ -136,8 +121,13 @@ public class TelaAdicionarContato extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_CampoNomeActionPerformed
 
+    
     // QUANDO APERTAR O BOTÃO PARA SALVAR O CONTATO
     private void BotaoSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotaoSalvarActionPerformed
+        CriarNovoContato();
+    }
+    
+    private void CriarNovoContato(){
         String nome = CampoNome.getText().trim();
         String celular = CampoTelefone.getText().trim();
         String email = CampoEmail.getText().trim();
@@ -163,7 +153,6 @@ public class TelaAdicionarContato extends javax.swing.JFrame {
 
     // APENAS FECHA A JANELA DUHH
     private void fecharJanela() {
-        // 2. Fecha apenas esta janela (Janela 2)
         this.dispose();
     }
 

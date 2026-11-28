@@ -9,17 +9,29 @@ import java.io.PrintWriter;
 import java.util.List;
 
 import br.edu.modelo.Contato;
-import br.edu.telas.TelaPrincipal;
 
+// CLASSE RESPONSAVEL POR SALVAR E CARREGAR DADOS
 public class ContatoDao {
 	private String caminhoArquivo;
-        private TelaPrincipal TelaPrin;
+        // private TelaPrincipal TelaPrin;
 
 	public ContatoDao(String caminhoArquivo) {
-                this.TelaPrin = TelaPrin;
-		this.caminhoArquivo = caminhoArquivo;
+            this.caminhoArquivo = caminhoArquivo;
 	}
 
+        /**
+         * Responsável por Salvar a Lista de Contatos
+         * <br><br>
+         * Para cada Contato, separa Nome, Telefone e Email usando ";" formando uma linha.
+         * <br>
+         * Cada linha é salva no arquivo onde fica salvo os Contatos.
+         * <br><br>
+         * Retorna True caso consiga salvar
+         * <br>
+         * Retorna False caso não consiga salvar/erro.
+         * 
+         * @return boolean
+         */
 	public boolean salvarContatos(List<Contato> contatos) {
 
 	    try (PrintWriter pw = new PrintWriter(new FileWriter(caminhoArquivo))) {
@@ -44,6 +56,20 @@ public class ContatoDao {
 	    }
 	}
 	
+        /**
+         * Responsável por carregar os contatos da lista.
+         * <br><br>
+         * Busca no arquivo onde fica salvo os contatos:
+         * <br><br>
+         * Caso exista, ele percorre cada linha e separa os dados
+         * criando um contato e adicionando até adicionar todos os 
+         * contatos.
+         * <br><br>
+         * Caso não encontre o arquivo ou os dados não estejam de acordo
+         * com o formato, não vai ser adicionado os contatos
+         * 
+         * @return List Contato.
+         */
 	public void carregarContatos(List<Contato> contatos) {
 
 	    File arquivo = new File(caminhoArquivo);

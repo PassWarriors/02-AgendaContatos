@@ -1,54 +1,34 @@
 package br.edu.telas;
 
+import br.edu.ModelosDeClasse.JanelaBase;
 import br.edu.controle.AgendaController;
-import br.edu.dao.ContatoDao;
 import br.edu.modelo.Contato;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 import javax.swing.*;
 
-public class TelaPrincipal extends javax.swing.JFrame {
-    
-    private int contador = 1;
+public class TelaPrincipal extends JanelaBase {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaPrincipal.class.getName());
     
     List<Contato> contatos = new ArrayList<>();
-    ContatoDao dao = new ContatoDao("contatos.txt");
-    Scanner sc = new Scanner(System.in);
-    AgendaController controller = new AgendaController(contatos, dao);
+    AgendaController controller = new AgendaController(contatos);
 
-    // CONSTRUTOR DA JANELA PRINCIPAL
     public TelaPrincipal() {
-        
-        dao.carregarContatos(contatos);
+        super("PassGuardian - Agenda de Contatos");
         
         initComponents();
         
+        // TRAVAR O PAINEL DE CONTATOS PARA SER VERTICAL
         painelConteudo.setLayout(new javax.swing.BoxLayout(painelConteudo, javax.swing.BoxLayout.Y_AXIS));
+        
         
         AtualizarLista(controller.listarContatos());
-        
-        // DEFINE O TITULO DA JANELA
-        this.setTitle("SafeVault IFCE - Gerenciador de Senhas");
-        // DEFINIR UM ICONE PARA A JANELA
-        this.setIconImage(null); // POR ENQUANTO ESTÁ NULO POIS NÃO TEM IMAGEM
-        // CENTRALIZAR A JANELA
-        this.setLocationRelativeTo(null);
-        // DEFINIR QUE O X FECHA A JANELA
-        this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        // NÃO PERMITE REDIMENSIONAR A TELA
-        this.setResizable(false);
-        
-        // CONFIGURA PARA QUE A LISTA DE CONTATOS SEJA VERTICAL
-        painelConteudo.setLayout(new javax.swing.BoxLayout(painelConteudo, javax.swing.BoxLayout.Y_AXIS));
-        
+   
         // TORNA A JANELA VISÍVEL
         this.setVisible(true);
     }
-   
-    // INICIAR O LOOP PRINCIPAL DO PROGRAMA
+    
     public void ADICIONAR(Contato contato){
         controller.adicionarContato(contato);
         AtualizarLista(controller.listarContatos());
@@ -57,10 +37,8 @@ public class TelaPrincipal extends javax.swing.JFrame {
     public void SALVAR(){
         boolean salvou = controller.salvarContatos();
             if (salvou) {
-                sc.close();
                 javax.swing.JOptionPane.showMessageDialog(this, "Agenda de Contatos Salva Com sucesso!");
-                return;
-                
+                return;    
             }
             else {
                 System.out.println("Não foi possível salvar os contatos.");
@@ -73,7 +51,6 @@ public class TelaPrincipal extends javax.swing.JFrame {
         AtualizarLista(controller.listarContatos());
     }
     
-    @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -84,7 +61,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
         painelConteudo = new javax.swing.JPanel();
         BotaoSalvarContatos = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("Agenda de Contatos");
 
@@ -93,6 +70,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
         BotaoAddContato.setText("+ Novo");
         BotaoAddContato.addActionListener(this::BotaoAddContatoActionPerformed);
 
+        painelConteudo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         painelConteudo.setLayout(new javax.swing.BoxLayout(painelConteudo, javax.swing.BoxLayout.LINE_AXIS));
         jScrollPane1.setViewportView(painelConteudo);
 
@@ -139,14 +117,11 @@ public class TelaPrincipal extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    // QUANDO O BOTÃO ADICIONAR É CLICADO
     private void BotaoAddContatoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotaoAddContatoActionPerformed
         TelaAdicionarContato TelaAddCont = new TelaAdicionarContato(this);
     }
     
-    // CRIA UM NOVO ITEM E ADICIONA ELE NA LISTA DE CONTATOS
     public void AtualizarLista(List<Contato> ListaContato){
-
         // LIMPA TODOS OS ITENS DA LISTA DA JANELA
         painelConteudo.removeAll();
         
@@ -182,7 +157,6 @@ public class TelaPrincipal extends javax.swing.JFrame {
 
     }//GEN-LAST:event_BotaoAddContatoActionPerformed
 
-    // QUANDO O BOTÃO DE SALVAR CONTATOS É APERTADO
     private void BotaoSalvarContatosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotaoSalvarContatosActionPerformed
         SALVAR();
     }//GEN-LAST:event_BotaoSalvarContatosActionPerformed

@@ -7,31 +7,21 @@ import br.edu.dao.ContatoDao;
 import br.edu.modelo.Contato;
 
 public class AgendaController {
-
     private List<Contato> contatos;
-    private ContatoDao dao;
+    private ContatoDao dao = new ContatoDao("contatos.txt");
 
-    public AgendaController(List<Contato> contatos, ContatoDao dao) {
+    public AgendaController(List<Contato> contatos) {
         this.contatos = contatos;
         this.dao = dao;
+        dao.carregarContatos(contatos);
     }
-    
+
     public List<Contato> listarContatos() {
-    	return contatos;
-    }
-    
-    public boolean salvarContatos() {
-        return dao.salvarContatos(contatos);
-    }
-    
-    public void adicionarContato(Contato contato) {
-        contatos.add(contato);
+        return contatos;
     }
     
     public Contato pesquisarContato(String nome) {
-
         for (Contato contato : contatos) {
-
             if (contato.getNome().equalsIgnoreCase(nome)) {
                 return contato;
             }
@@ -40,8 +30,11 @@ public class AgendaController {
         return null;
     }
     
+    public boolean salvarContatos() {
+        return dao.salvarContatos(contatos);
+    }
+    
     public boolean atualizarContato(String nome, String novoNome, String novoCelular, String novoEmail) {
-
         Contato contato = pesquisarContato(nome);
 
         if (contato == null) {
@@ -56,7 +49,6 @@ public class AgendaController {
     }
     
     public boolean excluirContato(String nome) {
-
         Contato contato = pesquisarContato(nome);
 
         if (contato == null) {
@@ -65,4 +57,10 @@ public class AgendaController {
 
         return contatos.remove(contato);
     }
+
+    public void adicionarContato(Contato contato) {
+        contatos.add(contato);
+    }
+    
+
 }
