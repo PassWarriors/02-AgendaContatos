@@ -16,7 +16,6 @@ O código está organizado em camadas dentro do diretório `src/br/edu/`:
 │       ├── principal/         # Inicialização do sistema (Principal.java)
 │       ├── controle/          # Trabalha com lógica (AgendaController.java)
 │       ├── modelo/            # Classe de domínio (Contato.java)
-│       ├── servico/           # Regras de negócio e operações (Agenda.java)
 │       ├── dao/               # Persistência de dados (ContatoDAO.java)
 │       └── Telas/             # Interface com JFrames (TelaPrincipal e TelaAdicionarContato)
 └── contatos.txt               # Base de dados (gerada automaticamente)
@@ -25,12 +24,11 @@ O código está organizado em camadas dentro do diretório `src/br/edu/`:
 ### 🧩 Divisão de Responsabilidades
 | Classe | Responsabilidade Principal |
 | :--- | :--- |
-| `Principal` | Instancia os módulos do programa e `inicializa`. |
-| `Contato` | Modela a entidade de `contato` e seus atributos. |
-| `Agenda` | Centraliza as regras de negócio e a lógica do `CRUD`. |
+| `Principal` | Instancia os módulos do programa chamando um `AgendaControlle`. |
+| `Contato` | Modela a entidade de `contato` e seus atributos de alterar/retornar dados. |
 | `ContatoDAO`| Gerencia a `leitura` e `escrita` no arquivo físico. |
-| `AgendaController`| Gerencia a `lógica interna` do programa. |
-| `TelaPrincipal`| `Tela` onde fica todos os dados, como os contatos e botão de adicionar, que chama a tela `TelaAdicionarContato`. Também foi adicionado um botão para `SalvarContato`|
+| `AgendaController`| Gerencia a `lógica interna` do programa, recebendo e trabalhando com os dados informados pelo usuário através das telas. |
+| `TelaPrincipal`| Tela onde fica todos os dados visualmente, como os contatos e botão de adicionar, que chama a tela `TelaAdicionarContato`.|
 | `TelaAdicionarContato` | `Tela` onde o usuário digita `nome`, `celular` e `email` de um contato que não seja vazio em nenhum campo!|
 | `JanelaBase`| `Classe abstrada` da qual as janelas herdam métodos genéricos, como de configuração inicial
 ---

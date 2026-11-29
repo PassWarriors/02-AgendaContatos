@@ -1,56 +1,37 @@
 package br.edu.telas;
 
 import br.edu.ModelosDeClasse.JanelaBase;
+
 import br.edu.controle.AgendaController;
 import br.edu.modelo.Contato;
-import java.util.ArrayList;
+
 import java.util.List;
 import javax.swing.*;
 
 public class TelaPrincipal extends JanelaBase {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaPrincipal.class.getName());
-    
-    List<Contato> contatos = new ArrayList<>();
-    AgendaController controller = new AgendaController(contatos);
+    AgendaController controller;
 
-    public TelaPrincipal() {
+    public TelaPrincipal(AgendaController controller) {
+        // Recebe o controlador da Agenda
+        this.controller = controller;
+        
+        // Configura a janela num padrão básico vindo da classe abstrata JanelaBase
         super("PassGuardian - Agenda de Contatos");
         
+        // .
         initComponents();
         
-        // TRAVAR O PAINEL DE CONTATOS PARA SER VERTICAL
+        // Travar a lista de contatos visual na vertical
         painelConteudo.setLayout(new javax.swing.BoxLayout(painelConteudo, javax.swing.BoxLayout.Y_AXIS));
         
-        
+        // Monta a lista de contatos visual
         AtualizarLista(controller.listarContatos());
    
-        // TORNA A JANELA VISÍVEL
+        // Torna a janela visível
         this.setVisible(true);
     }
-    
-    public void ADICIONAR(Contato contato){
-        controller.adicionarContato(contato);
-        AtualizarLista(controller.listarContatos());
-    }
-    
-    public void SALVAR(){
-        boolean salvou = controller.salvarContatos();
-            if (salvou) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Agenda de Contatos Salva Com sucesso!");
-                return;    
-            }
-            else {
-                System.out.println("Não foi possível salvar os contatos.");
-                System.out.println("A aplicação continuará em execução.");
-            }
-        }
-    
-    public void EXCLUIR(Contato contato) {
-        controller.excluirContato(contato.getNome());
-        AtualizarLista(controller.listarContatos());
-    }
-    
+   
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -117,10 +98,12 @@ public class TelaPrincipal extends JanelaBase {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    // Quando o Botão for apertado, criar uma janela de Adicionar Contato
     private void BotaoAddContatoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotaoAddContatoActionPerformed
-        TelaAdicionarContato TelaAddCont = new TelaAdicionarContato(this);
+        controller.ChamarJanelaAdicionar();
     }
     
+    // Limpa a lista visual e coloca todos os contatos da lista
     public void AtualizarLista(List<Contato> ListaContato){
         // LIMPA TODOS OS ITENS DA LISTA DA JANELA
         painelConteudo.removeAll();
@@ -137,7 +120,7 @@ public class TelaPrincipal extends JanelaBase {
 
             JButton BotaoExcluirContato = new JButton("[ X ]");
             BotaoExcluirContato.addActionListener(e -> {
-                EXCLUIR(contato);
+                controller.EXCLUIR(contato);
             });
 
             JPanel novoItem = new JPanel(new java.awt.BorderLayout(10, 0));
@@ -157,8 +140,9 @@ public class TelaPrincipal extends JanelaBase {
 
     }//GEN-LAST:event_BotaoAddContatoActionPerformed
 
+    // Quando o Botão for apertado, Pedir para AgendaController salvar os contatos
     private void BotaoSalvarContatosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotaoSalvarContatosActionPerformed
-        SALVAR();
+        controller.SALVAR();
     }//GEN-LAST:event_BotaoSalvarContatosActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -39,7 +39,7 @@ Cada registro armazena estritamente:
 * **Versionamento:** Git & GitHub
 
 
-## 💾 Detalhes da Versão Atual (`V3.1.0`) - Atualização JFrame
+## 💾 Detalhes da Versão Atual (`V3.2.0`) - Atualização JFrame
 
 ### Erros/detalhes chatos conhecidos:
 - Janela sem ícone / cores oficiais.
@@ -63,7 +63,8 @@ ESSES DETALHES DEVEM SER REVISADOS E ABORDADOS NAS PRÓXIMAS ATUALIZAÇÕES
 | **V2.0.0** | Anterior | Adicionado o modelo MVC básico, irá ser melhorado. |
 | **V2.1.0** | Anterior | Colocado o programa principal dentro da classe `AgendaView` e impedir inputs vazios. |
 | **V3.0.0** | Anterior | Adicionado duas classes JFrame para mostrar a `TelaPrincipal` e a telinha `TelaAdicionarContatos` que basicamente fazem a mesma coisa do `AgendaView`, que agora não existe mais. Nessa atualização só tem `ADICIONAR` e `EXCLUIR`. Certifique-se de salvar sua agenda usando o botão `Salvar Contatos`.
-| **V3.1.0**| Atual | Criado uma classe abstrata `JanelaBase`, que é um JFrame do qual `TelaPrincipal` e `TelaAdicionarContato` herdam para poder reaproveitar metódos. Por exemplo, antes existia o método de montar a janela duas vezes. |
+| **V3.1.0**| Anterior | Criado uma classe abstrata `JanelaBase`, que é um JFrame do qual `TelaPrincipal` e `TelaAdicionarContato` herdam para poder reaproveitar metódos. Por exemplo, antes existia o método de montar a janela duas vezes. |
+| **V3.2.0**| Atual | Agora `AgendaController` é quem cria as janelas (`TelaPrincipal` e `TelaAdicionarContato`), separando a hierarquia e dividindo melhor as funções deixando as janelas apenas como entrada de dados em vés da confusão anterior. |
 ---
 
 ## 🔧 Como Executar o Projeto

@@ -4,14 +4,18 @@ import javax.swing.JFrame;
 
 public abstract class JanelaBase extends JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JanelaBase.class.getName());
-
     public JanelaBase(String titulo){
+        // Colocar o título da janela
         setTitle(titulo);
+        
+        // Não deixa a janela ser redimensionavel
         setResizable(false);
+        
+        // Centraliza a janela
         setLocationRelativeTo(null);
+        
+        // Defini a operação para fechar
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        setLocationRelativeTo(null);
     }
 
     @SuppressWarnings("unchecked")

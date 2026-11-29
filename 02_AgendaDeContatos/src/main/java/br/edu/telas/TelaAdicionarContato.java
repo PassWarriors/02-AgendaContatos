@@ -1,22 +1,25 @@
 package br.edu.telas;
 
 import br.edu.ModelosDeClasse.JanelaBase;
+import br.edu.controle.AgendaController;
 import br.edu.modelo.*;
-import br.edu.telas.*;
-
 
 public class TelaAdicionarContato extends JanelaBase {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaAdicionarContato.class.getName());
-    private TelaPrincipal TelaPrin;
+         
+    private final AgendaController controller;
       
     // CONSTRUTOR
-    public TelaAdicionarContato(TelaPrincipal TelaPrin) {
-        this.TelaPrin = TelaPrin;
-        super("Agenda de Contatos - Adicionar Contato ");
+    public TelaAdicionarContato(AgendaController controller) {
+        // Recebe o AgendaController
+        this.controller = controller;
+        
+        // Configura a janela num padrão básico vindo da classe abstrata JanelaBase
+        super("Agenda de Contatos - Adicionar Contato");
+        
+        // .
         initComponents();
    
-        // TORNA A JANELA VISÍVEL
+        // Torna a janela vísivel
         this.setVisible(true);
     }
 
@@ -127,23 +130,32 @@ public class TelaAdicionarContato extends JanelaBase {
         CriarNovoContato();
     }
     
+    // Pegar os dados informados e criar um novo contato para a lista
     private void CriarNovoContato(){
+        // Pega o texto dos campos de texto
         String nome = CampoNome.getText().trim();
         String celular = CampoTelefone.getText().trim();
         String email = CampoEmail.getText().trim();
 
+        // Verifica se foram preenchidos e não estão vazios
         if (!nome.isEmpty() && !celular.isEmpty() && !email.isEmpty()) {
+            // cria um novo contato vazio
             Contato contato = new Contato();
+            
+            // Coloca os dados pegos no contato
             contato.setNome(nome);
             contato.setCelular(celular);
             contato.setEmail(email);
 
-            TelaPrin.ADICIONAR(contato);
+            // Pede para o AgendaController adicionar esse contato na lista
+            controller.ADICIONAR(contato);
+            
+            // Fecha a janela de adicionar contato
             fecharJanela();
         } else {
+            // Mostra mensagem se não tiver preenchido os campos de texto.
             javax.swing.JOptionPane.showMessageDialog(this, "Preencha todos os campos!");
         }
-
     }//GEN-LAST:event_BotaoSalvarActionPerformed
 
     // QUANDO APERTAR NO BOtÃO DE CANCELAR

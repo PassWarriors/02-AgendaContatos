@@ -1,11 +1,11 @@
 package br.edu.principal;
 
-import br.edu.telas.TelaPrincipal;
+import br.edu.controle.AgendaController;
+
 
 public class Principal {
     
     public static void main(String[] args) {
-        // CHAMA A TELA PRINCIPAL
-        TelaPrincipal TelaPrin = new TelaPrincipal();
+        AgendaController controller = new AgendaController();
     }
 }

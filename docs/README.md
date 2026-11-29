@@ -2,31 +2,32 @@
 
 Pasta destinada ao armazenamento dos documentos e materiais de planejamento, desenvolvimento e apresentação do projeto 02: **Agenda de Contatos PassGuardian**.
 
-## 📁 Estrutura
+
+## 📂 Arquivos
 
 ```text
 docs/
 ├── diagrams/
-├── presentations/
+│   └── FuncionamentoClasses/
+├── presentations/ # Talvez não seja usada
+│   └── ..
 ├── ui-ux/
-└── uml/
+│   ├── wireframes/
+│   ├── mockups/
+│   └── prototypes/
+└── uml/           # Não sei se realmente precisa repetir
+    └── ..
 ```
 
-## 📂 Organização
+## `diagrams`
+Nessa pasta ficam os fluxogramas, Diagramas de funcionamento e processos do sistema.
 
-| Pasta | Conteúdo |
-|---|---|
-| `diagrams/` | Diagramas de funcionamento, fluxos e processos do sistema. |
-| `presentations/` | Apresentações e materiais utilizados para demonstrar o projeto. |
-| `ui-ux/` | Documentos, esboços e referências relacionados à interface e experiência do usuário. |
-| `uml/` | Diagramas UML para representar a estrutura e o comportamento do sistema. |
+## `presentations`
+Apresentações e materiais utilizados para demonstrar o projeto. 
 
-## 🎯 Objetivo
+## `ui-ux`
+Documentos, esboços e referências relacionados à interface e experiência do usuário.
 
-Manter os documentos do projeto organizados e separados do código-fonte e dos recursos visuais.
+## `uml`
+Diagramas UML para representar a estrutura e o comportamento do sistema. 
 
-Essa organização facilita a consulta, manutenção e evolução do Projeto 02
-
----
-
-*Documentação complementar do projeto 02.*
