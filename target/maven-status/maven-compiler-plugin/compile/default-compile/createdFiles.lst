@@ -1,0 +1,7 @@
+br/edu/ModelosDeClasse/JanelaBase.class
+br/edu/telas/TelaPrincipal.class
+br/edu/dao/ContatoDao.class
+br/edu/modelo/Contato.class
+br/edu/controle/AgendaController.class
+br/edu/telas/TelaAdicionarContato.class
+br/edu/principal/Principal.class

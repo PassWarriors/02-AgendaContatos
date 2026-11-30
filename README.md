@@ -39,17 +39,15 @@ Cada registro armazena estritamente:
 * **Versionamento:** Git & GitHub
 
 
-## 💾 Detalhes da Versão Atual (`V3.2.0`) - Atualização JFrame
+## 💾 Detalhes da Versão Atual (`V3.2.2`) - Atualização JFrame
 
-### Erros/detalhes chatos conhecidos:
+Correção de bugs pequenos e melhorado os comentários de código e organizado oque fazer depois na `V3.3.0`.
+
+### detalhes para adicionar/corrigir ainda:
+
 - Janela sem ícone / cores oficiais.
-- É possível criar várias janelas de adicionar contato.
-- Falta `ALTERAR`, `PESQUISAR`
-- Organização melhor do código e separação de funções.
-- Corrigir detalhes para melhorar a interação com o programa.
-
-ESSES DETALHES DEVEM SER REVISADOS E ABORDADOS NAS PRÓXIMAS ATUALIZAÇÕES
-
+- Colocar uma barra de pesquisa
+- Colocar um botão de alterar/atualizar contatos
 
 ---
 
@@ -65,7 +63,8 @@ ESSES DETALHES DEVEM SER REVISADOS E ABORDADOS NAS PRÓXIMAS ATUALIZAÇÕES
 | **V3.0.0** | Anterior | Adicionado duas classes JFrame para mostrar a `TelaPrincipal` e a telinha `TelaAdicionarContatos` que basicamente fazem a mesma coisa do `AgendaView`, que agora não existe mais. Nessa atualização só tem `ADICIONAR` e `EXCLUIR`. Certifique-se de salvar sua agenda usando o botão `Salvar Contatos`.
 | **V3.1.0**| Anterior | Criado uma classe abstrata `JanelaBase`, que é um JFrame do qual `TelaPrincipal` e `TelaAdicionarContato` herdam para poder reaproveitar metódos. Por exemplo, antes existia o método de montar a janela duas vezes. |
 | **V3.2.0**| Anterior | Agora `AgendaController` é quem cria as janelas (`TelaPrincipal` e `TelaAdicionarContato`), separando a hierarquia e dividindo melhor as funções deixando as janelas apenas como entrada de dados em vés da confusão anterior. |
-| **V3.2.1**| Atual| Corrigido detalhes pequenos, como o local da pasta `src` para o local certo. Adicionado o `wireframe` do programa atual. |
+| **V3.2.1**| Anterior| Corrigido detalhes pequenos, como o local da pasta `src` para o local certo. Adicionado o `wireframe` do programa atual. |
+| **V3.2.2**| Atual| Conserto de errinhos pequenos de código e adicionado comentários melhores para o código. Corrigido também o bug de poder abrir várias janelas de adicionar contato. hehe ...|
 ---
 
 ## 🔧 Como Executar o Projeto

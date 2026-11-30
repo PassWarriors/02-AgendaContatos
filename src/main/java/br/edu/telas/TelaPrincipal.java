@@ -13,13 +13,13 @@ public class TelaPrincipal extends JanelaBase {
     AgendaController controller;
 
     public TelaPrincipal(AgendaController controller) {
-        // Recebe o controlador da Agenda
-        this.controller = controller;
-        
         // Configura a janela num padrão básico vindo da classe abstrata JanelaBase
         super("PassGuardian - Agenda de Contatos");
         
-        // .
+        // Recebe o controlador da Agenda
+        this.controller = controller;
+        
+        // Inicializa os componentes da tela
         initComponents();
         
         // Travar a lista de contatos visual na vertical
@@ -103,38 +103,65 @@ public class TelaPrincipal extends JanelaBase {
         controller.ChamarJanelaAdicionar();
     }
     
-    // Limpa a lista visual e coloca todos os contatos da lista
+    // Atualiza a lista de contatos visual
     public void AtualizarLista(List<Contato> ListaContato){
-        // LIMPA TODOS OS ITENS DA LISTA DA JANELA
+        // 1. Primeiro limpa tudo da lista visual
         painelConteudo.removeAll();
         
-        // ADICIONA CADA CONTATO ARMAZENADO NA LISTA DA JANELA
+        // 2. Percorre cada contato da lista de contatos
         for (Contato contato : ListaContato) {
-            // 3 linhas, 18 colunas (força o texto a quebrar antes de bater no botão)
-            JTextArea textoContato = new JTextArea(3, 18);
-            textoContato.setText(contato.getNome() + "\n" + contato.getCelular() + "\n" + contato.getEmail());
+            // 3. Configurar o painel
+            
+            // Criar uma área de texto
+            JTextArea textoContato = new JTextArea(3, 18); 
+            
+            // Bota os dados do contato na área de texto
+            textoContato.setText(
+                    contato.getNome() 
+                    + "\n" 
+                    + contato.getCelular() 
+                    + "\n" 
+                    + contato.getEmail()
+            );
+            
+            // Definir quebra de linha
             textoContato.setLineWrap(true);
+            
+            // Definir quebra de linha para manter palavras inteiras
             textoContato.setWrapStyleWord(true);
+            
+            // Define para que não seja possível editar a área de texto
             textoContato.setEditable(false);
-            textoContato.setOpaque(false);
-
+            
+            // 4. Criar o botão para excluir contato
             JButton BotaoExcluirContato = new JButton("[ X ]");
+            
+            // Conecta o evento do botão excluir para de fato excluir o contato
             BotaoExcluirContato.addActionListener(e -> {
-                controller.EXCLUIR(contato);
+                controller.EXCLUIR(contato.getNome());
             });
 
+            // 5. Criar um novo Painel onde ficaram os elementos
             JPanel novoItem = new JPanel(new java.awt.BorderLayout(10, 0));
+            
+            // Adicionar a área de texto dos dados dos contatos
             novoItem.add(textoContato, java.awt.BorderLayout.CENTER);
+            
+            // Adicionar o botão de excluir contato
             novoItem.add(BotaoExcluirContato, java.awt.BorderLayout.EAST);
+            
+            // Alinhar o painel horizontalmente pela esquerda
             novoItem.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
 
             // Deixa o painel crescer na altura conforme as linhas quebram
             novoItem.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, novoItem.getPreferredSize().height));
 
+            // coloca o painel na janela
             painelConteudo.add(novoItem);
             painelConteudo.add(javax.swing.Box.createRigidArea(new java.awt.Dimension(0, 8)));
         }
 
+        // Atualiza a janela
         painelConteudo.revalidate();
         painelConteudo.repaint();
 
