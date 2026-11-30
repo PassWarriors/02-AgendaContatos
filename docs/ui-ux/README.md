@@ -3,7 +3,8 @@
 ```text
 diagrams/
 ├── wireframes/
-│   └── Wire_V0_0_0.pdf
+│   ├── Wire_V0_0.pdf
+│   └── Wire_V1_0.pdf
 ├── mockups/
 │   └── ..
 └── prototypes/
@@ -15,7 +16,8 @@ Contém os rascunhos iniciais de baixa fidelidade (em preto e branco ou tons de 
 
 | Arquivo | Descrição |
 | :--- | :--- |
-| `Wire_V0_0_0.pdf` | Descreve a Tela Principal e a tela de adicionar contatos. A primeira feita, embora esse wire tenha sido feito depois de ja ter feito no NetBeans.|
+| `Wire_V0_0.pdf` | Descreve a Tela Principal e a tela de adicionar contatos. A primeira feita, embora esse wire tenha sido feito depois de ja ter feito no NetBeans.|
+| `Wire_V1_0.pdf` | Apresentar a Tela Principal com uma `barra para pesquisar` contatos pelo nomes. |
 
 ### 2. `mockups/`
 Contém as telas estáticas de alta fidelidade com o visual final aplicado.

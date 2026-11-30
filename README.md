@@ -39,22 +39,22 @@ Cada registro armazena estritamente:
 * **Versionamento:** Git & GitHub
 
 
-## 💾 Detalhes da Versão Atual (`V3.2.2`) - Atualização JFrame
+## 💾 Detalhes da Versão Atual (`V3.3.0`) - Atualização JFrame
 
-Correção de bugs pequenos e melhorado os comentários de código e organizado oque fazer depois na `V3.3.0`.
+Adicionado Campo de Pesquisa que retorna contatos de acordo com o nome de busca automaticamente.
 
 ### detalhes para adicionar/corrigir ainda:
 
-- Janela sem ícone / cores oficiais.
-- Colocar uma barra de pesquisa
 - Colocar um botão de alterar/atualizar contatos
+- Estabelecer uma conexão JDBC com banco de dados MySql.
+- Janela sem ícone / cores oficiais.
 
 ---
 
 ## ⏳ Histórico de Evolução
 
 
-| Versão | Fase | Principais Implementações |
+| Versão | Dado | Principais Implementações |
 | :---: | :--- | :--- |
 | **V1.0.0** | Anterior | DAO totalmente orientado a objetos (métodos de instância e construtores). |
 | **V1.1.0** | Anterior | Adicionado controle de dados e melhorar busca. |
@@ -64,7 +64,8 @@ Correção de bugs pequenos e melhorado os comentários de código e organizado 
 | **V3.1.0**| Anterior | Criado uma classe abstrata `JanelaBase`, que é um JFrame do qual `TelaPrincipal` e `TelaAdicionarContato` herdam para poder reaproveitar metódos. Por exemplo, antes existia o método de montar a janela duas vezes. |
 | **V3.2.0**| Anterior | Agora `AgendaController` é quem cria as janelas (`TelaPrincipal` e `TelaAdicionarContato`), separando a hierarquia e dividindo melhor as funções deixando as janelas apenas como entrada de dados em vés da confusão anterior. |
 | **V3.2.1**| Anterior| Corrigido detalhes pequenos, como o local da pasta `src` para o local certo. Adicionado o `wireframe` do programa atual. |
-| **V3.2.2**| Atual| Conserto de errinhos pequenos de código e adicionado comentários melhores para o código. Corrigido também o bug de poder abrir várias janelas de adicionar contato. hehe ...|
+| **V3.2.2**| Anterior| Conserto de errinhos pequenos de código e adicionado comentários melhores para o código. Corrigido também o bug de poder abrir várias janelas de adicionar contato. hehe ...|
+| **V3.3.0**| Atual| Adicionado um `Campo de Pesquisa` que mostra contatos que tem o texto digitado no nome. Adicionado materiais na pasta support e novo wireframe.|
 ---
 
 ## 🔧 Como Executar o Projeto
