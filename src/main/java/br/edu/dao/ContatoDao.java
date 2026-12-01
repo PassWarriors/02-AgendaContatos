@@ -19,19 +19,6 @@ public class ContatoDao {
             this.caminhoArquivo = caminhoArquivo;
 	}
 
-        /**
-         * Responsável por Salvar a Lista de Contatos
-         * <br><br>
-         * Para cada Contato, separa Nome, Telefone e Email usando ";" formando uma linha.
-         * <br>
-         * Cada linha é salva no arquivo onde fica salvo os Contatos.
-         * <br><br>
-         * Retorna True caso consiga salvar
-         * <br>
-         * Retorna False caso não consiga salvar/erro.
-         * 
-         * @return boolean
-         */
 	public boolean salvarContatos(List<Contato> contatos) {
 
 	    try (PrintWriter pw = new PrintWriter(new FileWriter(caminhoArquivo))) {

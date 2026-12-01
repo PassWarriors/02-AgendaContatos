@@ -9,61 +9,26 @@ import br.edu.telas.*;
 
 public class AgendaController {
     
-    private List<Contato> contatos = new ArrayList<>();
+    private final List<Contato> contatos;
+    private final ContatoDao dao;
     
-    private TelaPrincipal TelaPrin;
-    private TelaAdicionarContato TelaAdd;
-    
-    private ContatoDao dao = new ContatoDao("contatos.txt");
-
-    public AgendaController() {
-        // Manda o Dao carregar os contatos
-        dao.carregarContatos(contatos);
+    public AgendaController(List<Contato> contatos, ContatoDao dao) {
+        this.contatos = contatos;
+        this.dao = dao;
         
-        // Chamar a janela Principal
-        ChamarJanelaPrincipal();
     }
     
     // Abre a janela principal do programa
     public void ChamarJanelaPrincipal(){
-        this.TelaPrin = new TelaPrincipal(this);
-    }
-    
-    // Abre a janela para adicionar um contato
-    public void ChamarJanelaAdicionar(){
-        
-        // Verifica se a janela já está aberta
-        if (TelaAdd == null || !TelaAdd.isDisplayable()){
-            // Caso não, abre uma nova
-            TelaAdd = new TelaAdicionarContato(this);
-        } else {
-            // Caso sim, bota a janela para frete
-            TelaAdd.toFront();
-            TelaAdd.requestFocus();
-        }
+        TelaPrincipal TelaPrin = new TelaPrincipal(this, contatos);
     }
     
     // passa um contato para a lista de contatos
     public void ADICIONAR(Contato contato){
         contatos.add(contato);
-        dao.salvarContatos(contatos);
-        TelaPrin.AtualizarLista(this.listarContatos());
+        SALVAR();
     }
-    
-    // Pede para o ContatoDao salvar a lista de contatos
-    public void SALVAR(){
-        boolean salvou = dao.salvarContatos(contatos);
-            if (salvou) {
-                javax.swing.JOptionPane.showMessageDialog(TelaPrin, "Agenda de Contatos Salva Com sucesso!");
-                return;    
-            }
-            else {
-                System.out.println("Não foi possível salvar os contatos.");
-                System.out.println("A aplicação continuará em execução.");
-            }
-        }
-    
-
+     
     // 
     public boolean EXCLUIR(String nome) {
         Contato contato = pesquisarContato(nome);
@@ -73,15 +38,17 @@ public class AgendaController {
         }
         
         contatos.remove(contato);
-        
-        dao.salvarContatos(contatos);
-        TelaPrin.AtualizarLista(listarContatos());
+        SALVAR();
         
         return true;
     }
+    
+    public void SALVAR() {
+        dao.salvarContatos(contatos);
+    }
 
     // Retorna os contatos da lista de contatos 
-    public List<Contato> listarContatos() {
+    public List<Contato> getContatos() {
         return contatos;
     }
     

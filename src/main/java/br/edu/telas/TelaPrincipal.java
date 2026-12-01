@@ -12,11 +12,15 @@ import javax.swing.event.DocumentListener;
 
 public class TelaPrincipal extends JanelaBase {
     
-    AgendaController controller;
+    private AgendaController controller;
+    private TelaAdicionarContato TelaAdd;
+    private List<Contato> contatos;
 
-    public TelaPrincipal(AgendaController controller) {
+    public TelaPrincipal(AgendaController controller, List<Contato> contatos) {
         // Configura a janela num padrão básico vindo da classe abstrata JanelaBase
         super("PassGuardian - Agenda de Contatos");
+        
+        this.contatos = contatos;
         
         // Recebe o controlador da Agenda
         this.controller = controller;
@@ -28,13 +32,37 @@ public class TelaPrincipal extends JanelaBase {
         painelConteudo.setLayout(new javax.swing.BoxLayout(painelConteudo, javax.swing.BoxLayout.Y_AXIS));
         
         // Monta a lista de contatos visual
-        AtualizarLista(controller.listarContatos());
+        AtualizarLista(controller.getContatos());
+        
         
         // Liga os inputs da barra de pesquisa em funções
         ConfigurarBarraPesquisa();
    
         // Torna a janela visível
         this.setVisible(true);
+    }
+    
+    public void ADICIONAR(Contato contato){
+        controller.ADICIONAR(contato);
+        AtualizarLista(contatos);
+    }
+    
+    public void EXCLUIR(String nome){
+        controller.EXCLUIR(nome);
+        AtualizarLista(contatos);
+    }
+
+        // Abre a janela para adicionar um contato
+    public void ChamarJanelaAdicionar(){  
+        // Verifica se a janela já está aberta
+        if (TelaAdd == null || !TelaAdd.isDisplayable()){
+            // Caso não, abre uma nova
+            TelaAdd = new TelaAdicionarContato(this);
+        } else {
+            // Caso sim, bota a janela para frete
+            TelaAdd.toFront();
+            TelaAdd.requestFocus();
+        }
     }
 
     // Conectar eventos de modificação do campo de pesquisa em atualiza contatos
@@ -45,13 +73,13 @@ public class TelaPrincipal extends JanelaBase {
             // Algo foi digitado no campo
             @Override
             public void insertUpdate(DocumentEvent e) {
-                AtualizarLista(controller.listarContatos());
+                AtualizarLista(controller.getContatos());
             }
             
             // Algo foi apagado do campo
             @Override
             public void removeUpdate(DocumentEvent e) {
-                AtualizarLista(controller.listarContatos());
+                AtualizarLista(controller.getContatos());
             }
             
             // Para mundaças de estilo, não necessário mas é obrigatório ter
@@ -73,7 +101,6 @@ public class TelaPrincipal extends JanelaBase {
         BotaoAddContato = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         painelConteudo = new javax.swing.JPanel();
-        BotaoSalvarContatos = new javax.swing.JButton();
         CampoPesquisa = new javax.swing.JTextField();
 
         jTextArea1.setColumns(20);
@@ -82,6 +109,7 @@ public class TelaPrincipal extends JanelaBase {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
+        jLabel1.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         jLabel1.setText("Agenda de Contatos");
 
         jLabel2.setText("Contatos importantes salvos no SaveFault");
@@ -93,49 +121,37 @@ public class TelaPrincipal extends JanelaBase {
         painelConteudo.setLayout(new javax.swing.BoxLayout(painelConteudo, javax.swing.BoxLayout.LINE_AXIS));
         jScrollPane1.setViewportView(painelConteudo);
 
-        BotaoSalvarContatos.setText("Salvar Contatos");
-        BotaoSalvarContatos.addActionListener(this::BotaoSalvarContatosActionPerformed);
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(BotaoSalvarContatos)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(jScrollPane1)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel2)
-                                .addGap(30, 30, 30)
-                                .addComponent(BotaoAddContato))
-                            .addComponent(CampoPesquisa, javax.swing.GroupLayout.Alignment.LEADING))
-                        .addGap(32, 32, 32))))
+                .addContainerGap(25, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(jScrollPane1)
+                    .addComponent(CampoPesquisa, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(BotaoAddContato)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel1)
+                            .addComponent(jLabel2))
+                        .addGap(106, 106, 106)))
+                .addGap(32, 32, 32))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(BotaoAddContato))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(CampoPesquisa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(BotaoSalvarContatos)
-                .addContainerGap())
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(BotaoAddContato)
+                .addGap(18, 18, 18))
         );
 
         CampoPesquisa.getAccessibleContext().setAccessibleName("ffsdf");
@@ -145,7 +161,7 @@ public class TelaPrincipal extends JanelaBase {
 
     // Quando o Botão for apertado, criar uma janela de Adicionar Contato
     private void BotaoAddContatoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotaoAddContatoActionPerformed
-        controller.ChamarJanelaAdicionar();
+        ChamarJanelaAdicionar();
     }
     
     // Atualiza a lista de contatos visual
@@ -208,7 +224,7 @@ public class TelaPrincipal extends JanelaBase {
 
         // Conecta o evento do botão excluir para de fato excluir o contato
         BotaoExcluirContato.addActionListener(e -> {
-            controller.EXCLUIR(contato.getNome());
+            EXCLUIR(contato.getNome());
         });
 
         // 5. Criar um novo Painel onde ficaram os elementos
@@ -229,14 +245,8 @@ public class TelaPrincipal extends JanelaBase {
         return novoItem;
     }//GEN-LAST:event_BotaoAddContatoActionPerformed
 
-    // Quando o Botão for apertado, Pedir para AgendaController salvar os contatos
-    private void BotaoSalvarContatosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotaoSalvarContatosActionPerformed
-        controller.SALVAR();
-    }//GEN-LAST:event_BotaoSalvarContatosActionPerformed
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BotaoAddContato;
-    private javax.swing.JButton BotaoSalvarContatos;
     private javax.swing.JTextField CampoPesquisa;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
