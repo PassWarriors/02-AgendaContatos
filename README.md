@@ -39,13 +39,14 @@ Cada registro armazena estritamente:
 * **Versionamento:** Git & GitHub
 
 
-## 💾 Detalhes da Versão Atual (`V3.3.0`) - Atualização JFrame
+## 💾 Detalhes da Versão Atual (`V3.4.0`) - Atualização JFrame
 
-Adicionado Campo de Pesquisa que retorna contatos de acordo com o nome de busca automaticamente.
+Adicionado Botão para alterar dados de um contato
+
+Mudanças leves no design das telas.
 
 ### detalhes para adicionar/corrigir ainda:
 
-- Colocar um botão de alterar/atualizar contatos
 - Estabelecer uma conexão JDBC com banco de dados MySql.
 - Janela sem ícone / cores oficiais.
 
@@ -66,7 +67,8 @@ Adicionado Campo de Pesquisa que retorna contatos de acordo com o nome de busca 
 | **V3.2.1**| Anterior| Corrigido detalhes pequenos, como o local da pasta `src` para o local certo. Adicionado o `wireframe` do programa atual. |
 | **V3.2.2**| Anterior| Conserto de errinhos pequenos de código e adicionado comentários melhores para o código. Corrigido também o bug de poder abrir várias janelas de adicionar contato. hehe ...|
 | **V3.3.0**| Anterior| Adicionado um `Campo de Pesquisa` que mostra contatos que tem o texto digitado no nome. Adicionado materiais na pasta support e novo wireframe.|
-| **V3.3.1**| Atual| Separado mais uma vez as funções que estavam bagunçadas e misturadas melhorando o entendimento do programa. Novo desing + Wireframe, botão de salvar foi apagado e agora salvar automaticamente|
+| **V3.3.1**| Anterior| Separado mais uma vez as funções que estavam bagunçadas e misturadas melhorando o entendimento do programa. Novo desing + Wireframe, botão de salvar foi apagado e agora salvar automaticamente|
+| **V3.4.0**| Atual| Adicionado botão para `atualizar dados` de um contato, reutilizando a `tela de adicionar contato`. Finalizando os conceitos da Agenda de contatos com JFrame/Swing. |
 ---
 
 ## 🔧 Como Executar o Projeto

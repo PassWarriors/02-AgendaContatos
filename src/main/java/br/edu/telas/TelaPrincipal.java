@@ -47,17 +47,22 @@ public class TelaPrincipal extends JanelaBase {
         AtualizarLista(contatos);
     }
     
+    public void ATUALIZAR(String nome, String novoNome, String novoCelular, String novoEmail){
+        controller.atualizarContato(nome, novoNome, novoCelular, novoEmail);
+        AtualizarLista(contatos);
+    }
+    
     public void EXCLUIR(String nome){
         controller.EXCLUIR(nome);
         AtualizarLista(contatos);
     }
 
-        // Abre a janela para adicionar um contato
-    public void ChamarJanelaAdicionar(){  
+    // Abre a janela para adicionar um contato
+    public void ChamarJanelaAdicionar(Contato contato){  
         // Verifica se a janela já está aberta
         if (TelaAdd == null || !TelaAdd.isDisplayable()){
             // Caso não, abre uma nova
-            TelaAdd = new TelaAdicionarContato(this);
+            TelaAdd = new TelaAdicionarContato(this, contato);
         } else {
             // Caso sim, bota a janela para frete
             TelaAdd.toFront();
@@ -112,7 +117,7 @@ public class TelaPrincipal extends JanelaBase {
         jLabel1.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         jLabel1.setText("Agenda de Contatos");
 
-        jLabel2.setText("Contatos importantes salvos no SaveFault");
+        jLabel2.setText("Salve seus contatos aqui");
 
         BotaoAddContato.setText("+ Novo");
         BotaoAddContato.addActionListener(this::BotaoAddContatoActionPerformed);
@@ -126,32 +131,36 @@ public class TelaPrincipal extends JanelaBase {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(25, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(jScrollPane1)
-                    .addComponent(CampoPesquisa, javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(BotaoAddContato)
+                .addGap(108, 108, 108)
+                .addComponent(jLabel1)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel1)
-                            .addComponent(jLabel2))
-                        .addGap(106, 106, 106)))
+                        .addContainerGap(279, Short.MAX_VALUE)
+                        .addComponent(BotaoAddContato))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addGap(32, 32, 32)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(CampoPesquisa)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING))))
                 .addGap(32, 32, 32))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
+                .addContainerGap(18, Short.MAX_VALUE)
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(CampoPesquisa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(BotaoAddContato)
-                .addGap(18, 18, 18))
+                .addGap(12, 12, 12))
         );
 
         CampoPesquisa.getAccessibleContext().setAccessibleName("ffsdf");
@@ -161,7 +170,7 @@ public class TelaPrincipal extends JanelaBase {
 
     // Quando o Botão for apertado, criar uma janela de Adicionar Contato
     private void BotaoAddContatoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotaoAddContatoActionPerformed
-        ChamarJanelaAdicionar();
+        ChamarJanelaAdicionar(null);
     }
     
     // Atualiza a lista de contatos visual
@@ -198,49 +207,44 @@ public class TelaPrincipal extends JanelaBase {
         
     // Retorna um JPanel com os dados de um contato
     private JPanel CriarCaixaContato(Contato contato) {
-        // Criar uma área de texto
-        JTextArea textoContato = new JTextArea(3, 18); 
-
-        // Bota os dados do contato na área de texto
+        // 1. Não defina colunas fixas (3, 18), deixe o BorderLayout controlar a largura
+        JTextArea textoContato = new JTextArea(); 
         textoContato.setText(
-                contato.getNome() 
-                + "\n" 
-                + contato.getCelular() 
-                + "\n" 
-                + contato.getEmail()
+                contato.getNome() + "\n" + 
+                contato.getCelular() + "\n" + 
+                contato.getEmail()
         );
-
-        // Definir quebra de linha
         textoContato.setLineWrap(true);
-
-        // Definir quebra de linha para manter palavras inteiras
         textoContato.setWrapStyleWord(true);
-
-        // Define para que não seja possível editar a área de texto
         textoContato.setEditable(false);
+        textoContato.setOpaque(false); // Deixa o fundo igual ao do painel
+        
+        // Impede que textos longos (como e-mails) empurrem o painel para o lado
+        textoContato.setMinimumSize(new java.awt.Dimension(10, 50));
 
-        // 4. Criar o botão para excluir contato
+        // Botões
         JButton BotaoExcluirContato = new JButton("[ X ]");
+        BotaoExcluirContato.addActionListener(e -> EXCLUIR(contato.getNome()));
+        
+        JButton BotaoAtualizar = new JButton("Editar"); // Texto mais curto economiza espaço
+        BotaoAtualizar.addActionListener(e -> ChamarJanelaAdicionar(contato));
 
-        // Conecta o evento do botão excluir para de fato excluir o contato
-        BotaoExcluirContato.addActionListener(e -> {
-            EXCLUIR(contato.getNome());
-        });
+        // 2. Empilha os botões (2 linhas, 1 coluna) para ocupar menos largura
+        JPanel painelBotoes = new JPanel(new java.awt.GridLayout(2, 1, 0, 4));
+        painelBotoes.setOpaque(false);
+        painelBotoes.add(BotaoAtualizar);
+        painelBotoes.add(BotaoExcluirContato);
 
-        // 5. Criar um novo Painel onde ficaram os elementos
-        JPanel novoItem = new JPanel(new java.awt.BorderLayout(10, 0));
-
-        // Adicionar a área de texto dos dados dos contatos
+        // Painel principal do item
+        JPanel novoItem = new JPanel(new java.awt.BorderLayout(8, 0));
+        novoItem.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5)); // Margem interna
         novoItem.add(textoContato, java.awt.BorderLayout.CENTER);
-
-        // Adicionar o botão de excluir contato
-        novoItem.add(BotaoExcluirContato, java.awt.BorderLayout.EAST);
-
-        // Alinhar o painel horizontalmente pela esquerda
+        novoItem.add(painelBotoes, java.awt.BorderLayout.EAST);
+        
         novoItem.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
-
-        // Deixa o painel crescer na altura conforme as linhas quebram
-        novoItem.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, novoItem.getPreferredSize().height));
+        
+        // 3. Limita a altura máxima para não esticar verticalmente, mas deixa a largura livre
+        novoItem.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 85));
 
         return novoItem;
     }//GEN-LAST:event_BotaoAddContatoActionPerformed

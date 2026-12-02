@@ -7,18 +7,24 @@ import br.edu.modelo.*;
 public class TelaAdicionarContato extends JanelaBase {
          
     TelaPrincipal TelaPrin;
-      
-    // Construtor que recebe o AgendaController
-    public TelaAdicionarContato(TelaPrincipal TelaPrin) {
-        // Configura a janela num padrão básico vindo da classe abstrata JanelaBase
-        super("Agenda de Contatos - Adicionar Contato");
-        
+    private Contato contatoParaEditar; // Guarda o contato caso seja edição
+
+    // 
+    public TelaAdicionarContato(TelaPrincipal TelaPrin, Contato contato) {
+        super(contato == null ? "Agenda de Contatos - Adicionar Contato" : "Agenda de Contatos - Editar Contato");
         this.TelaPrin = TelaPrin;
+        this.contatoParaEditar = contato;
         
-        // Inicializa os componentes da janela
         initComponents();
-   
-        // Torna a janela vísivel
+        
+        // Se recebeu um contato, muda o título interno e preenche os campos
+        if (this.contatoParaEditar != null) {
+            jLabel1.setText("Editar Contato");
+            CampoNome.setText(contato.getNome());
+            CampoTelefone.setText(contato.getCelular());
+            CampoEmail.setText(contato.getEmail());
+        }
+        
         this.setVisible(true);
     }
 
@@ -130,7 +136,6 @@ public class TelaAdicionarContato extends JanelaBase {
         // TODO add your handling code here:
     }//GEN-LAST:event_CampoNomeActionPerformed
 
-    
     // Quando o botão salvar for apertado, chamar a função de Criar novo contato
     private void BotaoSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotaoSalvarActionPerformed
         CriarNovoContato();
@@ -138,30 +143,35 @@ public class TelaAdicionarContato extends JanelaBase {
     
     // Criar um novo contato com os dados digitados
     private void CriarNovoContato(){
-        // 1. Pega o texto dos campos de texto
         String nome = CampoNome.getText().trim();
         String celular = CampoTelefone.getText().trim();
         String email = CampoEmail.getText().trim();
 
-        // 2. Verifica se foram preenchidos e não estão vazios
         if (!nome.isEmpty() && !celular.isEmpty() && !email.isEmpty()) {
-            // 3. cria um novo contato vazio
-            Contato contato = new Contato();
             
-            // 4. Coloca os dados pegos no contato
-            contato.setNome(nome);
-            contato.setCelular(celular);
-            contato.setEmail(email);
-
-            // 6. Pede para o AgendaController adicionar esse contato na lista
-            TelaPrin.ADICIONAR(contato);
+            if (this.contatoParaEditar == null) {
+                // MODO ADICIONAR: Cria um novo objeto
+                Contato novoContato = new Contato();
+                novoContato.setNome(nome);
+                novoContato.setCelular(celular);
+                novoContato.setEmail(email);
+                
+                TelaPrin.ADICIONAR(novoContato);
+            } else {
+                // MODO ATUALIZAR: Altera os dados do objeto que já existia
+                this.contatoParaEditar.setNome(nome);
+                this.contatoParaEditar.setCelular(celular);
+                this.contatoParaEditar.setEmail(email);
+                
+                // Avise a TelaPrincipal para atualizar a tabela/lista na interface
+                TelaPrin.ATUALIZAR(nome, contatoParaEditar.getNome(), contatoParaEditar.getCelular(), contatoParaEditar.getEmail()); 
+            }
             
-            // 7. Fecha a janela de adicionar contato
             fecharJanela();
         } else {
-            // Mostra mensagem se não tiver preenchido os campos de texto.
             javax.swing.JOptionPane.showMessageDialog(this, "Preencha todos os campos!");
         }
+    
     }//GEN-LAST:event_BotaoSalvarActionPerformed
 
     // Qauando o botão de cancelar for apertado, fechar a janela automaticamente

@@ -29,7 +29,7 @@ public class AgendaController {
         SALVAR();
     }
      
-    // 
+    // Retira o contato da lista de contatos por seu nome
     public boolean EXCLUIR(String nome) {
         Contato contato = pesquisarContato(nome);
 
@@ -43,6 +43,7 @@ public class AgendaController {
         return true;
     }
     
+    // Pede para o Dao Salvar os contatos no arquivo
     public void SALVAR() {
         dao.salvarContatos(contatos);
     }
@@ -74,6 +75,7 @@ public class AgendaController {
         contato.setNome(novoNome);
         contato.setCelular(novoCelular);
         contato.setEmail(novoEmail);
+        SALVAR();
 
         return true;
     }
