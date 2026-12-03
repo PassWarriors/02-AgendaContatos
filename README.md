@@ -19,9 +19,8 @@ Construir um sistema completo de CRUD (Create, Read, Update, Delete) para contat
 ## 🚀 Funcionalidades
 
 - **Gerenciamento Completo (CRUD):** Cadastrar, listar, pesquisar, atualizar e remover contatos.
-- **Persistência Automática:** Salva a lista em um arquivo de texto (`contatos.txt`) e recupera os dados de forma transparente ao iniciar o sistema.
+- **Persistência Automática:** Salva os dados dos contatos em um banco de dados mysql.
 - **Tratamento de Falhas:** Tratamento de exceções estruturado para garantir que erros de gravação não quebrem a execução do programa.
-- **Sobre o Sistema:** Tela informativa com detalhes do software.
 
 ### 📝 Estrutura de um Contato
 Cada registro armazena estritamente:
@@ -35,20 +34,30 @@ Cada registro armazena estritamente:
 
 ### Stack Técnica
 * **Linguagem:** Java
-* **Coleções:** Collections Framework (`List` e `ArrayList`)
+* **Coleções:** 
+``` text
+- Collections Framework (`List` e `ArrayList`)
+- Java Swing
+- JDBC
+- MySql
+- Modelo DAO/MVC
+- classe abstrata
+```
 * **Versionamento:** Git & GitHub
 
 
-## 💾 Detalhes da Versão Atual (`V3.4.0`) - Atualização JFrame
+## 💾 Detalhes da Versão Atual (`V4.0.0`) - Atualização JDBC
 
-Adicionado Botão para alterar dados de um contato
+Integrado conexão com Banco de Dados Mysql usando JDBC.
 
-Mudanças leves no design das telas.
+A Agenda de contatos falta apenas toques finais para ficar pronta
 
 ### detalhes para adicionar/corrigir ainda:
 
-- Estabelecer uma conexão JDBC com banco de dados MySql.
+- Correção de detalhes do código / aprimoramento dos comentários.
 - Janela sem ícone / cores oficiais.
+- Reajustes de design das telas
+- Testar se funciona corretamente em outros computadores
 
 ---
 
@@ -68,7 +77,8 @@ Mudanças leves no design das telas.
 | **V3.2.2**| Anterior| Conserto de errinhos pequenos de código e adicionado comentários melhores para o código. Corrigido também o bug de poder abrir várias janelas de adicionar contato. hehe ...|
 | **V3.3.0**| Anterior| Adicionado um `Campo de Pesquisa` que mostra contatos que tem o texto digitado no nome. Adicionado materiais na pasta support e novo wireframe.|
 | **V3.3.1**| Anterior| Separado mais uma vez as funções que estavam bagunçadas e misturadas melhorando o entendimento do programa. Novo desing + Wireframe, botão de salvar foi apagado e agora salvar automaticamente|
-| **V3.4.0**| Atual| Adicionado botão para `atualizar dados` de um contato, reutilizando a `tela de adicionar contato`. Finalizando os conceitos da Agenda de contatos com JFrame/Swing. |
+| **V3.4.0**| Anterior| Adicionado botão para `atualizar dados` de um contato, reutilizando a `tela de adicionar contato`. Finalizando os conceitos da Agenda de contatos com JFrame/Swing. |
+| **V4.0.0**| Atual| Integrado conexão com `Banco de dados Mysql` usando `JDBC` para salvar os dados da `Agenda de contatos`. Verificação e criação automática do banco de dados e da tabela de contatos. |
 ---
 
 ## 🔧 Como Executar o Projeto

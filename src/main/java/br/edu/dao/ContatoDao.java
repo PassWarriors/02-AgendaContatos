@@ -1,101 +1,179 @@
 package br.edu.dao;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.PrintWriter;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
+import br.edu.conexao.Conexao;
 import br.edu.modelo.Contato;
 
-// CLASSE RESPONSAVEL POR SALVAR E CARREGAR DADOS
-public class ContatoDao {
-	private String caminhoArquivo;
-        // private TelaPrincipal TelaPrin;
-
-	public ContatoDao(String caminhoArquivo) {
-            this.caminhoArquivo = caminhoArquivo;
-	}
-
-	public boolean salvarContatos(List<Contato> contatos) {
-
-	    try (PrintWriter pw = new PrintWriter(new FileWriter(caminhoArquivo))) {
-
-	        for (Contato contato : contatos) {
-
-	            String linha = contato.getNome() + ";"
-	                         + contato.getCelular() + ";"
-	                         + contato.getEmail();
-
-	            pw.println(linha);
-	        }
-
-	        System.out.println("Contatos salvos com sucesso!");
-	        return true;
-
-	    } catch (IOException e) {
-
-	        System.out.println("Erro ao salvar os contatos!");
-	        System.out.println("Motivo: " + e.getMessage());
-	        return false;
-	    }
-	}
+public class ContatoDAO {
 	
-        /**
-         * Responsável por carregar os contatos da lista.
-         * <br><br>
-         * Busca no arquivo onde fica salvo os contatos:
-         * <br><br>
-         * Caso exista, ele percorre cada linha e separa os dados
-         * criando um contato e adicionando até adicionar todos os 
-         * contatos.
-         * <br><br>
-         * Caso não encontre o arquivo ou os dados não estejam de acordo
-         * com o formato, não vai ser adicionado os contatos
-         * 
-         * @return List Contato.
-         */
-	public void carregarContatos(List<Contato> contatos) {
+    private final Conexao conexao;
 
-	    File arquivo = new File(caminhoArquivo);
+    public ContatoDAO(Conexao conexao) {
+        this.conexao = conexao;
+    }
+    
+    // Retorna uma conexão com agenda de contatos
+    private Connection obterConexao() throws SQLException {
+        return conexao.getConexaoAgenda();
+    }
+	
+    //INSERT
+    public boolean adicionar(Contato contato) throws SQLException {
+        String sql = """
+                INSERT INTO tbContato (nome, cel, email)
+                VALUES (?, ?, ?)
+                """;
 
-	    if (!arquivo.exists()) return;
+        try (Connection conn = obterConexao();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-	    try (BufferedReader br = new BufferedReader(new FileReader(arquivo))) {
+            stmt.setString(1, contato.getNome());
+            stmt.setString(2, contato.getCelular());
+            stmt.setString(3, contato.getEmail());
 
-	        String linha;
+            return stmt.executeUpdate() > 0;
+        }
+    }
+	
+    //SELECT
+    public List<Contato> listar() throws SQLException {
 
-	        while ((linha = br.readLine()) != null) {
+        List<Contato> contatos = new ArrayList<>();
 
-	        	// Mantém colunas vazias para não estourar o índice do array
-                String[] dados = linha.split(";", -1);
+        String sql = """
+                SELECT id, nome, cel, email
+                FROM tbContato
+                ORDER BY nome
+                """;
 
-                // 1. Verifica se a estrutura tem exatamente 3 colunas
-                // 2. Garante que nenhuma das 3 colunas está vazia ou cheia de espaços
-                if (dados.length == 3 
-                        && !dados[0].trim().isEmpty() 
-                        && !dados[1].trim().isEmpty() 
-                        && !dados[2].trim().isEmpty()) {
+        try (Connection conn = obterConexao();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
 
-                    // Remove espaços sobressalentes nas pontas antes de salvar
-                    Contato contato = new Contato(
-                        dados[0].trim(), 
-                        dados[1].trim(), 
-                        dados[2].trim()
+            while (rs.next()) {
+
+                Contato contato = new Contato(
+                        rs.getInt("id"),
+                        rs.getString("nome"),
+                        rs.getString("cel"),
+                        rs.getString("email")
+                );
+
+                contatos.add(contato);
+            }
+        }
+
+        return contatos;
+    }
+	
+    //SELECT (Buscar por ID)
+    public Contato buscarPorId(int id) throws SQLException {
+
+        String sql = """
+                SELECT id, nome, cel, email
+                FROM tbContato
+                WHERE id = ?
+                """;
+
+        try (Connection conn = obterConexao();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, id);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+
+                if (rs.next()) {
+
+                    return new Contato(
+                            rs.getInt("id"),
+                            rs.getString("nome"),
+                            rs.getString("cel"),
+                            rs.getString("email")
                     );
+                }
+            }
+        }
+
+        return null;
+    }
+	
+    //SELECT (Buscar por Nome)
+    public List<Contato> buscarPorNome(String nome) throws SQLException {
+        List<Contato> contatos = new ArrayList<>();
+
+        String sql = """
+                SELECT id, nome, cel, email
+                FROM tbContato
+                WHERE nome LIKE ?
+                ORDER BY nome, id
+                """;
+
+        try (Connection conn = obterConexao();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, "%" + nome + "%");
+
+            try (ResultSet rs = stmt.executeQuery()) {
+
+                while (rs.next()) {
+
+                    Contato contato = new Contato(
+                            rs.getInt("id"),
+                            rs.getString("nome"),
+                            rs.getString("cel"),
+                            rs.getString("email")
+                    );
+
                     contatos.add(contato);
-                            
-	            } else {
-	            	// Agora qualquer linha como ";;", "Joao;;", ou "Joao;123" vai cair aqui
-                    System.out.println("Registro inválido ignorado: " + linha);
-	            }
-	        }
-	    } catch (IOException e) {
-	        System.out.println("Erro ao carregar os contatos!");
-	        System.out.println("Motivo: " + e.getMessage());
-	    }
-	}
+                }
+            }
+        }
+
+        return contatos;
+    }
+	
+    //UPDATE
+    public boolean atualizar(Contato contato) throws SQLException {
+
+        String sql = """
+                UPDATE tbContato
+                SET nome = ?, cel = ?, email = ?
+                WHERE id = ?
+                """;
+
+        try (Connection conn = obterConexao();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, contato.getNome());
+            stmt.setString(2, contato.getCelular());
+            stmt.setString(3, contato.getEmail());
+            stmt.setInt(4, contato.getId());
+
+            return stmt.executeUpdate() > 0;
+        }
+    }
+	
+    //DELETE (Delerte por ID))
+    public boolean excluir(int id) throws SQLException {
+
+        String sql = """
+                DELETE FROM tbContato
+                WHERE id = ?
+                """;
+
+        try (Connection conn = obterConexao();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, id);
+
+            return stmt.executeUpdate() > 0;
+        }
+    }
 
 }

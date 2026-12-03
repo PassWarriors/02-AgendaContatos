@@ -10,3 +10,14 @@ Documentações oficiais da API Java SE 8 utilizadas como referência técnica p
   * [Java SE 8 API — Interface `DocumentEvent`](https://oracle.com): Detalhamento do objeto de evento disparado nas modificações do documento.
 * **Exibição dos Cartões de Contato (`JTextArea`)**
   * [Java SE 8 API — Classe `JTextArea`](https://oracle.com): Referência para formatação de texto multilinhas dentro dos painéis de contato.
+
+---
+
+## 🥳 `Créditos`: professor ROGER SARMENTO
+A maior parte do projeto foi feita baseada/desenvolvida no projeto de **agenda-contatos** feito pelo professor `Roger Sarmento`, disponível nesse repositório:
+
+[Link para o repositório de Roger Sarmento](https://github.com/rogermsarmento/agenda-contatos/tree/main)
+
+O código do `Projeto-02 Agenda de Contatos` começou a partir da `V5.0.0` desse repositório, como dito no README principal. Além disso a maior parte da conexão com banco de dados também foi pega/baseada desse projeto.
+
+---

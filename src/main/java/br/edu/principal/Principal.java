@@ -1,25 +1,59 @@
 package br.edu.principal;
 
-import br.edu.controle.AgendaController;
-import br.edu.dao.ContatoDao;
-import br.edu.modelo.Contato;
-import java.util.ArrayList;
-import java.util.List;
+import java.sql.SQLException;
+import java.util.Scanner;
 
+import br.edu.conexao.Conexao;
+import br.edu.conexao.InicializadorBanco;
+import br.edu.controle.AgendaController;
+import br.edu.dao.ContatoDAO;
+import br.edu.util.Dialogo;
 
 public class Principal {
-    
+
     public static void main(String[] args) {
-	// Criar a coleção de contatos
-        List<Contato> contatos = new ArrayList<>();
 
-        // Criar o DAO e carregar os contatos
-        ContatoDao dao = new ContatoDao("contatos.txt");
-        dao.carregarContatos(contatos);
+        // Cria uma conexao com banco
+        Conexao conexao = new Conexao();
 
-        // Criar o Controller e chama a janela principal
-        AgendaController controller = new AgendaController(contatos, dao);
-        controller.ChamarJanelaPrincipal();
+        // Inicia o banco de dados mysql
+        InicializadorBanco inicializador = new InicializadorBanco(conexao);
 
+        try {
+            // Verificar o banco de dados
+            
+            // Caso o banco não existe, vai perguntar se gostaria de criar um
+            if (!inicializador.bancoExiste()) {
+                
+                // Abre um pop-up perguntando se pode criar o banco de dados
+                boolean autorizacao = Dialogo.confirmar(null, "Banco de dados não existe.\n Gostaria de criar um?");
+                if (!inicializador.prepararBanco(autorizacao)) {
+                    System.out.println("Inicialização interrompida.");
+                    return;
+                }
+            }
+            // Verificar a tabela
+            
+            // Caso a tabela não existe, vai perguntar se gostaria de criar uma
+            if (!inicializador.tabelaExiste()) {
+                
+                // Abre um pop-up perguntando se pode criar a tabela de contatos
+                boolean autorizacao = Dialogo.confirmar(null, "Tabela de contatos não existe.\n Gostaria de criar uma?");
+                if (!inicializador.prepararTabela(autorizacao)) {
+                    System.out.println("Inicialização interrompida.");
+                    return;
+                }
+            }
+        
+            // Inicializar o DAO
+            ContatoDAO dao = new ContatoDAO(conexao);
+
+            // Inicializar o Controller e chamar tela principal
+            AgendaController controller = new AgendaController(dao);
+            controller.chamarJanelaPrincipal();
+
+        } catch (SQLException e) {
+            System.out.println("Erro na inicialização: " + e.getMessage());
+        }
     }
 }

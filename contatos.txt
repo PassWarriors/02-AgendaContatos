@@ -1,4 +1,3 @@
-Trillian;+12 (34) 95432-3424;Trillian@galaxy.com
 Zaphod Beeblebrox;+40 (85) 91234-5678;zaphod@galaxy.com
 Peppa Pig;+55 (85) 91454-2321;Peppa14@OinkOink.com.br
 Pac-Man;+55 (85) 91980-1323;pacman@yahooDOTcomDOTbr

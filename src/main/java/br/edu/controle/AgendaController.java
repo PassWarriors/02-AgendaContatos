@@ -1,83 +1,63 @@
 package br.edu.controle;
 
-import java.util.ArrayList;
+import java.sql.SQLException;
 import java.util.List;
 
-import br.edu.dao.ContatoDao;
+import br.edu.dao.ContatoDAO;
 import br.edu.modelo.Contato;
-import br.edu.telas.*;
+
+
+import br.edu.telas.TelaPrincipal;
 
 public class AgendaController {
-    
-    private final List<Contato> contatos;
-    private final ContatoDao dao;
-    
-    public AgendaController(List<Contato> contatos, ContatoDao dao) {
-        this.contatos = contatos;
+
+    private TelaPrincipal TelaPrin;
+    private final ContatoDAO dao;
+
+    public AgendaController(ContatoDAO dao) {
         this.dao = dao;
-        
     }
     
-    // Abre a janela principal do programa
-    public void ChamarJanelaPrincipal(){
-        TelaPrincipal TelaPrin = new TelaPrincipal(this, contatos);
-    }
-    
-    // passa um contato para a lista de contatos
-    public void ADICIONAR(Contato contato){
-        contatos.add(contato);
-        SALVAR();
-    }
-     
-    // Retira o contato da lista de contatos por seu nome
-    public boolean EXCLUIR(String nome) {
-        Contato contato = pesquisarContato(nome);
-
-        if (contato == null) {
-            return false;
+    public void chamarJanelaPrincipal(){
+        try {
+            this.TelaPrin = new TelaPrincipal(this, listarContatos());
+        } catch (SQLException ex) {
+            System.out.println("Erro ao chamar janela principal: " + ex);
         }
-        
-        contatos.remove(contato);
-        SALVAR();
-        
-        return true;
     }
     
-    // Pede para o Dao Salvar os contatos no arquivo
-    public void SALVAR() {
-        dao.salvarContatos(contatos);
-    }
-
-    // Retorna os contatos da lista de contatos 
-    public List<Contato> getContatos() {
-        return contatos;
+    public TelaPrincipal getJanelaPrincipal(){
+        return TelaPrin;
     }
     
-    // Retorna um contato por meio da pesquisa de seu nome
-    public Contato pesquisarContato(String nome) {
-        for (Contato contato : contatos) {
-            if (contato.getNome().equalsIgnoreCase(nome)) {
-                return contato;
-            }
-        }
-
-        return null;
+    //CREATE
+    public boolean adicionarContato(Contato contato) throws SQLException {
+        return dao.adicionar(contato);
     }
     
-    // Coloca novos dados num contato que já exista
-    public boolean atualizarContato(String nome, String novoNome, String novoCelular, String novoEmail) {
-        Contato contato = pesquisarContato(nome);
-
-        if (contato == null) {
-            return false;
-        }
-
-        contato.setNome(novoNome);
-        contato.setCelular(novoCelular);
-        contato.setEmail(novoEmail);
-        SALVAR();
-
-        return true;
+    //READ - Listar
+    public List<Contato> listarContatos() throws SQLException {
+    	return dao.listar();
     }
     
+    //READ - Pesquisar por ID
+    public Contato pesquisarContatoPorId(int id) throws SQLException {
+        return dao.buscarPorId(id);
+    }
+    
+    //READ - Pesquisar por NOME
+    public List<Contato> pesquisarContatosPorNome(String nome) throws SQLException {
+        return dao.buscarPorNome(nome);
+    }
+    
+    //UPDATE - Atualizar por ID
+    public boolean atualizarContato(Contato contato) throws SQLException {
+        return dao.atualizar(contato);
+    }
+    
+    //DELETE- Excluir por ID
+    public boolean excluirContato(int id) throws SQLException {
+        return dao.excluir(id);
+    }
+
 }

@@ -4,6 +4,8 @@ import br.edu.ModelosDeClasse.JanelaBase;
 
 import br.edu.controle.AgendaController;
 import br.edu.modelo.Contato;
+import br.edu.util.Dialogo;
+import java.sql.SQLException;
 
 import java.util.List;
 import javax.swing.*;
@@ -31,8 +33,12 @@ public class TelaPrincipal extends JanelaBase {
         // Travar a lista de contatos visual na vertical
         painelConteudo.setLayout(new javax.swing.BoxLayout(painelConteudo, javax.swing.BoxLayout.Y_AXIS));
         
-        // Monta a lista de contatos visual
-        AtualizarLista(controller.getContatos());
+        try {
+            // Monta a lista de contatos visual
+            AtualizarLista(controller.listarContatos());
+        } catch (SQLException ex) {
+            System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
         
         
         // Liga os inputs da barra de pesquisa em funções
@@ -43,18 +49,51 @@ public class TelaPrincipal extends JanelaBase {
     }
     
     public void ADICIONAR(Contato contato){
-        controller.ADICIONAR(contato);
-        AtualizarLista(contatos);
+        try {
+            controller.adicionarContato(contato);
+        } catch (SQLException ex) {
+            System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        try {
+            AtualizarLista(controller.listarContatos());
+        } catch (SQLException ex) {
+            System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
     }
     
-    public void ATUALIZAR(String nome, String novoNome, String novoCelular, String novoEmail){
-        controller.atualizarContato(nome, novoNome, novoCelular, novoEmail);
-        AtualizarLista(contatos);
+    public void ATUALIZAR(Contato contato){
+        try {
+            controller.atualizarContato(contato);
+        } catch (SQLException ex) {
+            System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        try {
+            AtualizarLista(controller.listarContatos());
+        } catch (SQLException ex) {
+            System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
     }
     
-    public void EXCLUIR(String nome){
-        controller.EXCLUIR(nome);
-        AtualizarLista(contatos);
+    public void EXCLUIR(int id){
+        // Pergunta se realmente pode apagar o contato
+        boolean confirm = Dialogo.confirmar(this, "Tem certeza que quer excluir esse contato?");
+        
+        if (confirm){
+            // Se sim, pede para o controller excluir o contato
+            try {
+                controller.excluirContato(id);
+            } catch (SQLException ex) {
+                System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            }
+            try {
+                AtualizarLista(controller.listarContatos());
+            } catch (SQLException ex) {
+                System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            }
+        } else{
+            // Se não, ignora
+            return;
+        }
     }
 
     // Abre a janela para adicionar um contato
@@ -78,13 +117,21 @@ public class TelaPrincipal extends JanelaBase {
             // Algo foi digitado no campo
             @Override
             public void insertUpdate(DocumentEvent e) {
-                AtualizarLista(controller.getContatos());
+                try {
+                    AtualizarLista(controller.listarContatos());
+                } catch (SQLException ex) {
+                    System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                }
             }
             
             // Algo foi apagado do campo
             @Override
             public void removeUpdate(DocumentEvent e) {
-                AtualizarLista(controller.getContatos());
+                try {
+                    AtualizarLista(controller.listarContatos());
+                } catch (SQLException ex) {
+                    System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                }
             }
             
             // Para mundaças de estilo, não necessário mas é obrigatório ter
@@ -224,7 +271,7 @@ public class TelaPrincipal extends JanelaBase {
 
         // Botões
         JButton BotaoExcluirContato = new JButton("[ X ]");
-        BotaoExcluirContato.addActionListener(e -> EXCLUIR(contato.getNome()));
+        BotaoExcluirContato.addActionListener(e -> EXCLUIR(contato.getId()));
         
         JButton BotaoAtualizar = new JButton("Editar"); // Texto mais curto economiza espaço
         BotaoAtualizar.addActionListener(e -> ChamarJanelaAdicionar(contato));

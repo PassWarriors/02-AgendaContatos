@@ -164,7 +164,7 @@ public class TelaAdicionarContato extends JanelaBase {
                 this.contatoParaEditar.setEmail(email);
                 
                 // Avise a TelaPrincipal para atualizar a tabela/lista na interface
-                TelaPrin.ATUALIZAR(nome, contatoParaEditar.getNome(), contatoParaEditar.getCelular(), contatoParaEditar.getEmail()); 
+                TelaPrin.ATUALIZAR(contatoParaEditar); 
             }
             
             fecharJanela();

@@ -17,6 +17,14 @@ public abstract class JanelaBase extends JFrame {
         // Defini a operação para fechar
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
     }
+    
+    protected boolean confirmar(String mensagem) {
+        int resposta = javax.swing.JOptionPane.showConfirmDialog(
+            this, mensagem, "Confirmação", javax.swing.JOptionPane.YES_NO_OPTION
+        );
+        return resposta == javax.swing.JOptionPane.YES_OPTION;
+    }
+
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
