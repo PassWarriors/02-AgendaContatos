@@ -148,7 +148,7 @@ Se tudo der certo, o programa vai rodar e perguntar se quer criar banco de dados
 <img src="resources/images/mrKracks.webp" alt="apostas são monocromáticas" width="120" height="80"/>
 <img src="resources/images/image-3.png" alt="lets go gambling" width="170" height="80" />
 <img src="resources/images/image-2.png" alt="benda" width="120" height="80" />
-
+<br>
 <img src="resources/images/spamtong.png" alt="Caos" width="120" height="80" style="transform: scaleX(-1);" />
 <img src="resources/images/image-1.png" alt="Caos" width="170" height="150" />
 <img src="resources/images/jevil.png" alt="Caos" width="120" height="80"/>
