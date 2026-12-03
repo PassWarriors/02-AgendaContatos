@@ -115,8 +115,7 @@ public class InicializadorBanco {
 	}
 	
         // Verificar se foi autorizado para criar a tabela
-	public boolean prepararTabela(boolean autorizarCriacao)
-	        throws SQLException {
+	public boolean prepararTabela(boolean autorizarCriacao) throws SQLException {
 
 	    if (tabelaExiste()) {
 	        System.out.println("Tabela tbContato encontrada!");

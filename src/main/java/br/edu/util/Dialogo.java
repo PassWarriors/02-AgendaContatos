@@ -5,7 +5,7 @@ import javax.swing.JOptionPane;
 
 public class Dialogo {
 
-    // Como é 'static', você chama direto pelo nome da classe sem dar 'new'
+    // Construtor que chama um pop-up de SIM ou NÃO
     public static boolean confirmar(Component telaPai, String mensagem) {
         int resposta = JOptionPane.showConfirmDialog(
             telaPai,

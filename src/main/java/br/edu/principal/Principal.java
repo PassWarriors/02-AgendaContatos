@@ -1,12 +1,11 @@
 package br.edu.principal;
 
 import java.sql.SQLException;
-import java.util.Scanner;
 
 import br.edu.conexao.Conexao;
 import br.edu.conexao.InicializadorBanco;
 import br.edu.controle.AgendaController;
-import br.edu.dao.ContatoDAO;
+import br.edu.dao.ContatoDao;
 import br.edu.util.Dialogo;
 
 public class Principal {
@@ -19,6 +18,7 @@ public class Principal {
         // Inicia o banco de dados mysql
         InicializadorBanco inicializador = new InicializadorBanco(conexao);
 
+        // Conectar com o banco de dados / Configurar ele
         try {
             // Verificar o banco de dados
             
@@ -26,9 +26,10 @@ public class Principal {
             if (!inicializador.bancoExiste()) {
                 
                 // Abre um pop-up perguntando se pode criar o banco de dados
-                boolean autorizacao = Dialogo.confirmar(null, "Banco de dados não existe.\n Gostaria de criar um?");
+                boolean autorizacao = Dialogo.confirmar(null, "Banco de dados da Agenda não existe.\n Gostaria de criar um?");
+                
+                // Caso não tenha permitido, cancela
                 if (!inicializador.prepararBanco(autorizacao)) {
-                    System.out.println("Inicialização interrompida.");
                     return;
                 }
             }
@@ -39,14 +40,15 @@ public class Principal {
                 
                 // Abre um pop-up perguntando se pode criar a tabela de contatos
                 boolean autorizacao = Dialogo.confirmar(null, "Tabela de contatos não existe.\n Gostaria de criar uma?");
+                
+                // Caso não tenha permitido, cancela
                 if (!inicializador.prepararTabela(autorizacao)) {
-                    System.out.println("Inicialização interrompida.");
                     return;
                 }
             }
-        
+                
             // Inicializar o DAO
-            ContatoDAO dao = new ContatoDAO(conexao);
+            ContatoDao dao = new ContatoDao(conexao);
 
             // Inicializar o Controller e chamar tela principal
             AgendaController controller = new AgendaController(dao);

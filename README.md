@@ -3,8 +3,6 @@
 
 **Projeto 02: Agenda de contatos feita a partir da versão V5.0.0 do projeto de Agenda de Contatos, cuja é feita durante as aulas de POO**
 
-**Essa projeto não necessariamente é o final, apenas um teste de tentar estruturar o projeto. Interfaces e elementos representam apenas experimentos**
-
 
 NOTA: O projeto vai tentar seguir as aulas de POO, atualizando formatos e sua estrutura de forma a ficar coerente e mais adequada para funcionar melhor
 
@@ -19,7 +17,7 @@ Construir um sistema completo de CRUD (Create, Read, Update, Delete) para contat
 ## 🚀 Funcionalidades
 
 - **Gerenciamento Completo (CRUD):** Cadastrar, listar, pesquisar, atualizar e remover contatos.
-- **Persistência Automática:** Salva os dados dos contatos em um banco de dados mysql.
+- **Persistência Automática:** Salva os dados dos contatos em um banco de dados `MySql`.
 - **Tratamento de Falhas:** Tratamento de exceções estruturado para garantir que erros de gravação não quebrem a execução do programa.
 
 ### 📝 Estrutura de um Contato
@@ -33,7 +31,7 @@ Cada registro armazena estritamente:
 ## 🛠️ Tecnologias e Conceitos
 
 ### Stack Técnica
-* **Linguagem:** Java
+* **Linguagem:** Java - Apache NetBeans
 * **Coleções:** 
 ``` text
 - Collections Framework (`List` e `ArrayList`)
@@ -46,7 +44,7 @@ Cada registro armazena estritamente:
 * **Versionamento:** Git & GitHub
 
 
-## 💾 Detalhes da Versão Atual (`V4.0.0`) - Atualização JDBC
+## 💾 Detalhes da Versão Atual (`V4.0.1`) - Atualização JDBC
 
 Integrado conexão com Banco de Dados Mysql usando JDBC.
 
@@ -54,10 +52,10 @@ A Agenda de contatos falta apenas toques finais para ficar pronta
 
 ### detalhes para adicionar/corrigir ainda:
 
-- Correção de detalhes do código / aprimoramento dos comentários.
 - Janela sem ícone / cores oficiais.
+- Imagens
 - Reajustes de design das telas
-- Testar se funciona corretamente em outros computadores
+- Testar se funciona corretamente em outros computadores (parcialmente)
 
 ---
 
@@ -78,27 +76,88 @@ A Agenda de contatos falta apenas toques finais para ficar pronta
 | **V3.3.0**| Anterior| Adicionado um `Campo de Pesquisa` que mostra contatos que tem o texto digitado no nome. Adicionado materiais na pasta support e novo wireframe.|
 | **V3.3.1**| Anterior| Separado mais uma vez as funções que estavam bagunçadas e misturadas melhorando o entendimento do programa. Novo desing + Wireframe, botão de salvar foi apagado e agora salvar automaticamente|
 | **V3.4.0**| Anterior| Adicionado botão para `atualizar dados` de um contato, reutilizando a `tela de adicionar contato`. Finalizando os conceitos da Agenda de contatos com JFrame/Swing. |
-| **V4.0.0**| Atual| Integrado conexão com `Banco de dados Mysql` usando `JDBC` para salvar os dados da `Agenda de contatos`. Verificação e criação automática do banco de dados e da tabela de contatos. |
+| **V4.0.0**| Anterior| Integrado conexão com `Banco de dados Mysql` usando `JDBC` para salvar os dados da `Agenda de contatos`. Verificação e criação automática do banco de dados e da tabela de contatos. |
+| **V4.0.1**| Atual| Melhorado comentários e adicionado instrunções de como rodar o programa. Correçoes rapidinhas|
+
+
 ---
 
 ## 🔧 Como Executar o Projeto
 
-1. Certifique-se de ter o **Java JDK** (versão 8 ou superior) instalado em sua máquina.
-2. Clone este repositório ou baixe os arquivos de código.
-3. Abra a pasta raiz do projeto na sua IDE de preferência (Eclipse, IntelliJ, VS Code, NetBeans).
-4. Navegue até o arquivo `02-AgendaContatos/src/br/edu/principal/Principal.java`.
-5. Execute o método `main`.
-6. Interaja com o sistema através do menu interativo no console/terminal.
+`Configurar banco de dados MySql`:
+
+Esse projeto usa banco de dados Mysql, então para funcionar corretamente, é necessario baixa-lo;
+
+### 1. Linux (Ubuntu/Debian):
+``` text
+1. Atualizar repositórios e instalar o MySQL
+sudo apt update
+sudo apt install mysql-server -y
+
+2. Iniciar o serviço
+sudo systemctl start mysql
+
+3. Acessar o MySQL e remover a senha / alterar o método de autenticação
+sudo mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY ''; FLUSH PRIVILEGES;"
+```
+
+### 2. macOS (via Homebrew)
+``` text
+1. Instalar o MySQL
+brew install mysql
+
+2. Iniciar o serviço em segundo plano
+brew services start mysql
+```
+
+### 3. Windows (via Winget e Prompt de Comando):
+``` text
+:: 1. Baixar e instalar o MySQL via gerenciador de pacotes do Windows
+winget install Oracle.MySQL
+
+:: 2. Navegar até a pasta bin (ajuste a versão caso seja diferente de 8.0)
+cd "C:\Program Files\MySQL\MySQL Server 8.0\bin"
+
+:: 3. Inicializar o banco de dados explicitamente SEM senha (--initialize-insecure)
+mysqld --initialize-insecure --console
+
+:: 4. Registrar e iniciar o serviço do Windows
+mysqld --install
+net start mysql
+```
+
+
+`Baixar/clonar arquivos do repositório`:
+- No terminal, execute `git clone -b main https://github.com/PassWarriors/02-AgendaContatos.git` para baixar esse repositório.
+
+`Apache NetBeans`:
+
+Como não tem versão exportada .jar do programa, abra o projeto na IDE Apache NetBeans.
+
+`Inicialização`:
+
+Se tudo der certo, o programa vai rodar e perguntar se quer criar banco de dados/tabela de contatos, caso não existam.
+
+
 
 ---
 <div align="center">
 
 ## 💲🪙💲**`let's go gambling`**!💲🪙💲
 
-<img src="resources/images/image-1.png" alt="apostas são monocromáticas" width="120" height="80"/>
-<img src="resources/images/image-3.png" alt="lets go gambling" width="170" height="150" />
+<img src="resources/images/mrKracks.webp" alt="apostas são monocromáticas" width="120" height="80"/>
+<img src="resources/images/image-3.png" alt="lets go gambling" width="170" height="80" />
 <img src="resources/images/image-2.png" alt="benda" width="120" height="80" />
 
-### ⬆️`OH DANG IT!`⬆️
+<img src="resources/images/spamtong.png" alt="Caos" width="120" height="80" style="transform: scaleX(-1);" />
+<img src="resources/images/image-1.png" alt="Caos" width="170" height="150" />
+<img src="resources/images/jevil.png" alt="Caos" width="120" height="80"/>
+
+### `Money Money Money Money Money `
+### `OH DANG IT!`
+### `I'm gonna kill Fry today!`
+### `NOW YOUR CHANCE TO BE A [BIG SHOT]`
+### `❄︎☟︎✋︎💧︎ 👌︎☜︎❄︎ ✋︎💧︎ ✞︎☜︎☼︎✡︎📪︎ ✞︎☜︎☼︎✡︎ ✋︎☠︎❄︎☜︎☼︎☜︎💧︎❄︎✋︎☠︎☝︎`
+### `I CAN DO ANYTHING`
 
 </div>

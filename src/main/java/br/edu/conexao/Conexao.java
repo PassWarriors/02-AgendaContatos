@@ -10,19 +10,19 @@ public class Conexao {
     private static final String USUARIO = "root";
     private static final String SENHA = "";
     
-    // Retorna uma conexão com o banco de dados
+    // Retorna uma conexão com o MySql
     public Connection getConexao() throws SQLException {
     	return DriverManager.getConnection(URL, USUARIO, SENHA);
     }
     
-    // retorna uma conexão com a tabela (dbagenda)
+    // Retorna uma conexão com a tabela (dbagenda)
     public Connection getConexaoAgenda() throws SQLException {
     	String urlAgenda = URL + "dbAgenda";
     	
     	return DriverManager.getConnection(urlAgenda, USUARIO, SENHA);
     }
     
-    // Fazer teste para saber se consegue conectar com o banco
+    // Testar se consegue fazer conexão com o MySql
     public boolean testarConexao() {
     	//Substitui o comando SQL - "SELECT 1;"
         try (Connection conexao = getConexao()) {

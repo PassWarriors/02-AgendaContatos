@@ -16,13 +16,11 @@ public class TelaPrincipal extends JanelaBase {
     
     private AgendaController controller;
     private TelaAdicionarContato TelaAdd;
-    private List<Contato> contatos;
 
-    public TelaPrincipal(AgendaController controller, List<Contato> contatos) {
+    // Construtor
+    public TelaPrincipal(AgendaController controller) {
         // Configura a janela num padrão básico vindo da classe abstrata JanelaBase
         super("PassGuardian - Agenda de Contatos");
-        
-        this.contatos = contatos;
         
         // Recebe o controlador da Agenda
         this.controller = controller;
@@ -33,6 +31,7 @@ public class TelaPrincipal extends JanelaBase {
         // Travar a lista de contatos visual na vertical
         painelConteudo.setLayout(new javax.swing.BoxLayout(painelConteudo, javax.swing.BoxLayout.Y_AXIS));
         
+        // Atualizar a lista de contatos visual
         try {
             // Monta a lista de contatos visual
             AtualizarLista(controller.listarContatos());
@@ -40,40 +39,36 @@ public class TelaPrincipal extends JanelaBase {
             System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
         
-        
         // Liga os inputs da barra de pesquisa em funções
         ConfigurarBarraPesquisa();
-   
-        // Torna a janela visível
-        this.setVisible(true);
     }
     
+    // Passa um contato para o AgendaController adicionar um contato
     public void ADICIONAR(Contato contato){
+        // Passar contato para o AgendaController
         try {
             controller.adicionarContato(contato);
         } catch (SQLException ex) {
             System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
-        try {
-            AtualizarLista(controller.listarContatos());
-        } catch (SQLException ex) {
-            System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }
+        
+        // Atualizar lista
+        SeAtualizar();
     }
     
+    // Pede para o AgendaController atualizar os dados de um contato
     public void ATUALIZAR(Contato contato){
         try {
             controller.atualizarContato(contato);
         } catch (SQLException ex) {
             System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
-        try {
-            AtualizarLista(controller.listarContatos());
-        } catch (SQLException ex) {
-            System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }
+        
+        // Atualizar lista
+        SeAtualizar();
     }
     
+    // Pede para o AgendaController excluir um contato
     public void EXCLUIR(int id){
         // Pergunta se realmente pode apagar o contato
         boolean confirm = Dialogo.confirmar(this, "Tem certeza que quer excluir esse contato?");
@@ -85,23 +80,33 @@ public class TelaPrincipal extends JanelaBase {
             } catch (SQLException ex) {
                 System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }
-            try {
-                AtualizarLista(controller.listarContatos());
-            } catch (SQLException ex) {
-                System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-            }
+            
         } else{
             // Se não, ignora
             return;
         }
+        
+        // Atualizar lista
+        SeAtualizar();
     }
 
-    // Abre a janela para adicionar um contato
+    // Chamar o metodo de atualizar lista visual contornando erros com try/catch
+    public void SeAtualizar(){
+        try {
+            AtualizarLista(controller.listarContatos());
+        } catch (SQLException ex) {
+            System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+    
+    
+    // Abre a janela para adicionar um contato caso não esteja aberta
     public void ChamarJanelaAdicionar(Contato contato){  
         // Verifica se a janela já está aberta
         if (TelaAdd == null || !TelaAdd.isDisplayable()){
             // Caso não, abre uma nova
             TelaAdd = new TelaAdicionarContato(this, contato);
+            TelaAdd.setVisible(true);
         } else {
             // Caso sim, bota a janela para frete
             TelaAdd.toFront();

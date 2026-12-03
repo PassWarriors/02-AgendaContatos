@@ -14,15 +14,8 @@ public abstract class JanelaBase extends JFrame {
         // Centraliza a janela
         setLocationRelativeTo(null);
         
-        // Defini a operação para fechar
+        // Define a operação para fechar sem fechar tudo
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-    }
-    
-    protected boolean confirmar(String mensagem) {
-        int resposta = javax.swing.JOptionPane.showConfirmDialog(
-            this, mensagem, "Confirmação", javax.swing.JOptionPane.YES_NO_OPTION
-        );
-        return resposta == javax.swing.JOptionPane.YES_OPTION;
     }
 
 

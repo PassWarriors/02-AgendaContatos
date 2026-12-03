@@ -12,7 +12,10 @@ Resource/
 └── images/
     ├── image-1.png
     ├── image-2.png
-    └── image-3.png
+    ├── image-3.png
+    ├── mrKracks.webp
+    ├── spamtong.png
+    └── jevil.png
 ```
 
 ## 📸 Ícones
@@ -24,7 +27,7 @@ Por enquanto nenhuma imagem ícone está sendo usada no projeto, em breve haver�
 
 Contém imagens utilizadas em materiais complementares e referências visuais do projeto.
 
-### image-1, image-2, image-3:
+### image-1.png, image-2.png, image-3.png, jevil.png, mrKracks.webp, spamtong.png:
 - Imagens aleatórias usadas no README principal, não tem uso real dentro do programa, apenas para ser funny.
 
 

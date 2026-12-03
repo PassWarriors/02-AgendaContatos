@@ -1,15 +1,15 @@
 package br.edu.telas;
 
 import br.edu.ModelosDeClasse.JanelaBase;
-import br.edu.controle.AgendaController;
+
 import br.edu.modelo.*;
 
 public class TelaAdicionarContato extends JanelaBase {
          
     TelaPrincipal TelaPrin;
-    private Contato contatoParaEditar; // Guarda o contato caso seja edição
+    private final Contato contatoParaEditar; // Guarda o contato caso seja edição
 
-    // 
+    // Construtor para adicionar/editar contato informado
     public TelaAdicionarContato(TelaPrincipal TelaPrin, Contato contato) {
         super(contato == null ? "Agenda de Contatos - Adicionar Contato" : "Agenda de Contatos - Editar Contato");
         this.TelaPrin = TelaPrin;
@@ -24,8 +24,10 @@ public class TelaAdicionarContato extends JanelaBase {
             CampoTelefone.setText(contato.getCelular());
             CampoEmail.setText(contato.getEmail());
         }
+        else {
+            jLabel1.setText("Adicionar Contato");
+        }
         
-        this.setVisible(true);
     }
 
     @SuppressWarnings("unchecked")
@@ -45,7 +47,7 @@ public class TelaAdicionarContato extends JanelaBase {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
-        jLabel1.setText("Novo Contato");
+        jLabel1.setText("texto texto tex");
 
         jLabel2.setText("Nome");
 
@@ -123,7 +125,7 @@ public class TelaAdicionarContato extends JanelaBase {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    
+    // Campos inuteis que não sei tirar
     private void CampoTelefoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CampoTelefoneActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_CampoTelefoneActionPerformed

@@ -10,11 +10,12 @@ import java.util.List;
 import br.edu.conexao.Conexao;
 import br.edu.modelo.Contato;
 
-public class ContatoDAO {
+public class ContatoDao {
 	
     private final Conexao conexao;
 
-    public ContatoDAO(Conexao conexao) {
+    // Construtor que recebe uma conexão com banco de dados
+    public ContatoDao(Conexao conexao) {
         this.conexao = conexao;
     }
     
@@ -23,7 +24,7 @@ public class ContatoDAO {
         return conexao.getConexaoAgenda();
     }
 	
-    //INSERT
+    // INSERT
     public boolean adicionar(Contato contato) throws SQLException {
         String sql = """
                 INSERT INTO tbContato (nome, cel, email)
@@ -41,7 +42,7 @@ public class ContatoDAO {
         }
     }
 	
-    //SELECT
+    // SELECT
     public List<Contato> listar() throws SQLException {
 
         List<Contato> contatos = new ArrayList<>();
@@ -72,7 +73,7 @@ public class ContatoDAO {
         return contatos;
     }
 	
-    //SELECT (Buscar por ID)
+    // SELECT (Buscar por ID)
     public Contato buscarPorId(int id) throws SQLException {
 
         String sql = """
@@ -103,7 +104,7 @@ public class ContatoDAO {
         return null;
     }
 	
-    //SELECT (Buscar por Nome)
+    // SELECT (Buscar por Nome)
     public List<Contato> buscarPorNome(String nome) throws SQLException {
         List<Contato> contatos = new ArrayList<>();
 
@@ -138,7 +139,7 @@ public class ContatoDAO {
         return contatos;
     }
 	
-    //UPDATE
+    // UPDATE
     public boolean atualizar(Contato contato) throws SQLException {
 
         String sql = """
@@ -159,7 +160,7 @@ public class ContatoDAO {
         }
     }
 	
-    //DELETE (Delerte por ID))
+    // DELETE (Delerte por ID))
     public boolean excluir(int id) throws SQLException {
 
         String sql = """
