@@ -44,9 +44,9 @@ Cada registro armazena estritamente:
 * **Versionamento:** Git & GitHub
 
 
-## 💾 Detalhes da Versão Atual (`V5.0.0`) - JavaSwing + Flatlaf
+## 💾 Detalhes da Versão Atual (`V5.0.1`) - JavaSwing e visuais
 
-Agora o Projeto vai Passar por detalhamento final com `FlatLaf`
+O projeto até iria, mas não vai ter Mais `FlatLaf` (biblioteca visual) porque é muito trabalhoso de código e chato pra um cão. então vai ser pensado outra forma 
 
 ### detalhes para adicionar/corrigir ainda:
 
@@ -76,8 +76,8 @@ Agora o Projeto vai Passar por detalhamento final com `FlatLaf`
 | **V3.4.0**| Anterior| Adicionado botão para `atualizar dados` de um contato, reutilizando a `tela de adicionar contato`. Finalizando os conceitos da Agenda de contatos com JFrame/Swing. |
 | **V4.0.0**| Anterior| Integrado conexão com `Banco de dados Mysql` usando `JDBC` para salvar os dados da `Agenda de contatos`. Verificação e criação automática do banco de dados e da tabela de contatos. |
 | **V4.0.1**| Anterior| Melhorado comentários e adicionado instrunções de como rodar o programa. Correçoes rapidinhas|
-| **V5.0.0**| Atual | Intergrado a biblioteca de aparência `Flatlaf` (Look and Feel) para Java Swing. Essa biblioteca vai ajudar a implementar um visual mais bonito para o projeto|
-
+| **V5.0.0**| Anterior | Intergrado a biblioteca de aparência `Flatlaf` (Look and Feel) para Java Swing. Essa biblioteca vai ajudar a implementar um visual mais bonito para o projeto|
+| **V5.0.1**| Atual | Diclaimer de que `Flatlaf` não vai mais ser usado por dar trabalho então outra forma vai ser feita |
 
 ---
 
