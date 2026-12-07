@@ -44,16 +44,16 @@ Cada registro armazena estritamente:
 * **Versionamento:** Git & GitHub
 
 
-## 💾 Detalhes da Versão Atual (`V5.0.1`) - JavaSwing e visuais
+## 💾 Detalhes da Versão Atual (`V5.0.2`) - JavaSwing e visuais
 
-O projeto até iria, mas não vai ter Mais `FlatLaf` (biblioteca visual) porque é muito trabalhoso de código e chato pra um cão. então vai ser pensado outra forma 
+Adicionado um `.bat` para configuração inicial do `MySql`.
 
 ### detalhes para adicionar/corrigir ainda:
 
 - Janela sem ícone / cores oficiais.
 - Imagens
 - Reajustes de design das telas
-- Testar se funciona corretamente em outros computadores (parcialmente)
+- Testar se funciona corretamente em outros computadores (quase completo)
 
 ---
 
@@ -77,7 +77,8 @@ O projeto até iria, mas não vai ter Mais `FlatLaf` (biblioteca visual) porque 
 | **V4.0.0**| Anterior| Integrado conexão com `Banco de dados Mysql` usando `JDBC` para salvar os dados da `Agenda de contatos`. Verificação e criação automática do banco de dados e da tabela de contatos. |
 | **V4.0.1**| Anterior| Melhorado comentários e adicionado instrunções de como rodar o programa. Correçoes rapidinhas|
 | **V5.0.0**| Anterior | Intergrado a biblioteca de aparência `Flatlaf` (Look and Feel) para Java Swing. Essa biblioteca vai ajudar a implementar um visual mais bonito para o projeto|
-| **V5.0.1**| Atual | Diclaimer de que `Flatlaf` não vai mais ser usado por dar trabalho então outra forma vai ser feita |
+| **V5.0.1**| Anterior | Diclaimer de que `Flatlaf` não vai mais ser usado por dar trabalho então outra forma vai ser feita |
+| **V5.0.2**| Atual | Adicionado `.bat` para baixar e configurar o `MySql` no `Windows`.|
 
 ---
 
@@ -87,44 +88,13 @@ O projeto até iria, mas não vai ter Mais `FlatLaf` (biblioteca visual) porque 
 
 Esse projeto usa banco de dados Mysql, então para funcionar corretamente, é necessario baixa-lo;
 
-### 1. Linux (Ubuntu/Debian):
-``` text
-1. Atualizar repositórios e instalar o MySQL
-sudo apt update
-sudo apt install mysql-server -y
+`Arquivo .bat`:
 
-2. Iniciar o serviço
-sudo systemctl start mysql
+**ATENÇÃO**: Esse arquivo foi feito para windows, e caso exista contatos salvos na agenda, vão ser apagados. Execute apenas uma vez!
 
-3. Acessar o MySQL e remover a senha / alterar o método de autenticação
-sudo mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY ''; FLUSH PRIVILEGES;"
-```
+Execute o arquivo `CONFIGURAR_MYSQL_WINDOWS.bat` e dê permissão. Esse arquivo vai baixar o MySql pelo prompt de comando do windows.
 
-### 2. macOS (via Homebrew)
-``` text
-1. Instalar o MySQL
-brew install mysql
-
-2. Iniciar o serviço em segundo plano
-brew services start mysql
-```
-
-### 3. Windows (via Winget e Prompt de Comando):
-``` text
-:: 1. Baixar e instalar o MySQL via gerenciador de pacotes do Windows
-winget install Oracle.MySQL
-
-:: 2. Navegar até a pasta bin (ajuste a versão caso seja diferente de 8.0)
-cd "C:\Program Files\MySQL\MySQL Server 8.0\bin"
-
-:: 3. Inicializar o banco de dados explicitamente SEM senha (--initialize-insecure)
-mysqld --initialize-insecure --console
-
-:: 4. Registrar e iniciar o serviço do Windows
-mysqld --install
-net start mysql
-```
-
+Ele vai criar uma conta nova sem senha, depois disso, abra o projeto
 
 `Baixar/clonar arquivos do repositório`:
 - No terminal, execute `git clone -b main https://github.com/PassWarriors/02-AgendaContatos.git` para baixar esse repositório.

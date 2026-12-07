@@ -2,8 +2,6 @@ package br.edu.principal;
 
 import java.sql.SQLException;
 
-import com.formdev.flatlaf.FlatLightLaf;
-
 import br.edu.conexao.Conexao;
 import br.edu.conexao.InicializadorBanco;
 import br.edu.controle.AgendaController;
@@ -13,7 +11,6 @@ import br.edu.util.Dialogo;
 public class Principal {
 
     public static void main(String[] args) {
-        FlatLightLaf.setup();
         
         // Cria uma conexao com banco
         Conexao conexao = new Conexao();
