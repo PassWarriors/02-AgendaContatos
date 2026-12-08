@@ -20,14 +20,22 @@ Resource/
 
 ## 📸 Ícones
 
-Por enquanto nenhuma imagem ícone está sendo usada no projeto, em breve haverá algo talvez ... sla
+...
 
 
 ## 🖼️ Images
 
-Contém imagens utilizadas em materiais complementares e referências visuais do projeto.
+São as imagens usadas no projeto, embora algumas sejam apenas para os READMES como piadinha. ignore
 
-### image-1.png, image-2.png, image-3.png, jevil.png, mrKracks.webp, spamtong.png:
-- Imagens aleatórias usadas no README principal, não tem uso real dentro do programa, apenas para ser funny.
+| 📁 Arquivo | 🎯 Descrição|
+|--|--|
+| `image-1.png` | Imagem do W.D gaster apostando para o `README principal` |
+| `image-2.png` | Imagem do Bender para o `README principal` |
+| `image-3.png` | Imagem do meme Let's Go Gambling para o `README principal` |
+| `jevil.png` | Imagem do Jevil para o `README principal` |
+| `mrKracks.webp` | Imagem linda do Seu Sirigueijo para o `README principal` |
+| `spamtong.png` | Imagem do Spamton para o `README principal` |
+| ... | ...|
+| `...` | ... |
 
 

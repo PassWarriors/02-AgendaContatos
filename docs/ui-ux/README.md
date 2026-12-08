@@ -3,12 +3,13 @@
 ```text
 diagrams/
 ├── wireframes/
-│   ├── Wire_V0_0.pdf
-│   ├── Wire_V1_0.pdf
-│   ├── Wire_V2_0.pdf
-│   ├── Wire_V2_1.pdf
-│   ├── Wire_V3_0.pdf
-│   └── Wire_V3_1.pdf
+│   ├── WireV0_0.pdf
+│   ├── WireV1_0.pdf
+│   ├── WireV2_0.pdf
+│   ├── WireV2_1.pdf
+│   ├── WireV3_0.pdf
+│   └── WireV3_1.pdf
+│   └── WireV5_1.png
 ├── mockups/
 │   └── Mock_V3_1.pdf
 └── prototypes/
@@ -20,12 +21,13 @@ Contém os rascunhos iniciais de baixa fidelidade (em preto e branco ou tons de 
 
 | Arquivo | Descrição |
 | :--- | :--- |
-| `Wire_V0_0.pdf` | Descreve a `Tela Principal` e a `tela de adicionar contatos`. A primeira feita, embora esse wire tenha sido feito depois de ja ter feito no NetBeans.|
-| `Wire_V1_0.pdf` | Apresentar a Tela Principal com uma `barra para pesquisar` contatos pelo nomes. |
-| `Wire_V2_0.pdf` | `Botão de salvar contatos retirado` e mudado posicionamento dos itens para ficar mais organizado |
-| `Wire_V2_1.pdf` | Adição de um `botão de atualizar dados` do contato e mudança de posicionamento dos textos. |
-| `Wire_V3_0.pdf` | Definido a caixa de contato com melhor separação uma da outra para facilitar leitura, tava fei dmais |
-| `Wire_V3_1.pdf` | Arrendondado bordas, organizado componentes para deixar mais agradável, pq ainda tava feio. (talvez ainda esteja um pouco!) |
+| `WireV0_0.pdf` | Descreve a `Tela Principal` e a `tela de adicionar contatos`. A primeira feita, embora esse wire tenha sido feito depois de ja ter feito no NetBeans.|
+| `WireV1_0.pdf` | Apresentar a Tela Principal com uma `barra para pesquisar` contatos pelo nomes. |
+| `WireV2_0.pdf` | `Botão de salvar contatos retirado` e mudado posicionamento dos itens para ficar mais organizado |
+| `WireV2_1.pdf` | Adição de um `botão de atualizar dados` do contato e mudança de posicionamento dos textos. |
+| `WireV3_0.pdf` | Definido a caixa de contato com melhor separação uma da outra para facilitar leitura, tava fei dmais |
+| `WireV3_1.pdf` | Arrendondado bordas, organizado componentes para deixar mais agradável, pq ainda tava feio. (talvez ainda esteja um pouco!) |
+| `WireV5_1.pdf` | Aumentado espaçamento e dimensões das janelas tanto em largura como altura para melhor visualização. |
 ---
 
 ### 2. `mockups/`

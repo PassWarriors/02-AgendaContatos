@@ -32,6 +32,8 @@ public class TelaPrincipal extends JanelaBase {
         // 2. Força a barra de rolagem vertical do jScrollPane1 a ficar sempre visível
         jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 
+        // No construtor da TelaPrincipal, após initComponents():
+        
           
         // Travar a lista de contatos visual na vertical
         painelConteudo.setLayout(new javax.swing.BoxLayout(painelConteudo, javax.swing.BoxLayout.Y_AXIS));
@@ -75,24 +77,29 @@ public class TelaPrincipal extends JanelaBase {
     
     // Pede para o AgendaController excluir um contato
     public void EXCLUIR(int id){
-        // Pergunta se realmente pode apagar o contato
-        boolean confirm = Dialogo.confirmar(this, "Tem certeza que quer excluir esse contato?");
-        
-        if (confirm){
-            // Se sim, pede para o controller excluir o contato
-            try {
-                controller.excluirContato(id);
-            } catch (SQLException ex) {
-                System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        try {
+            Contato contato = controller.pesquisarContatoPorId(id);
+            // Pergunta se realmente pode apagar o contato
+            boolean confirm = Dialogo.confirmar(this, "Tem certeza que quer excluir " + contato.getNome() + "?");
+            
+            if (confirm){
+                // Se sim, pede para o controller excluir o contato
+                try {
+                    controller.excluirContato(id);
+                } catch (SQLException ex) {
+                    System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                }
+                
+            } else{
+                // Se não, ignora
+                return;
             }
             
-        } else{
-            // Se não, ignora
-            return;
+            // Atualizar lista
+            SeAtualizar();
+        } catch (SQLException ex) {
+            System.getLogger(TelaPrincipal.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
-        
-        // Atualizar lista
-        SeAtualizar();
     }
 
     // Chamar o metodo de atualizar lista visual contornando erros com try/catch
@@ -171,11 +178,13 @@ public class TelaPrincipal extends JanelaBase {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        LabelTitulo.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
+        LabelTitulo.setFont(new java.awt.Font("Times New Roman", 0, 36)); // NOI18N
         LabelTitulo.setText("Agenda de Contatos");
 
+        LabelDescricao.setFont(new java.awt.Font("Times New Roman", 0, 18)); // NOI18N
         LabelDescricao.setText("Salve seus contatos aqui");
 
+        BotaoAddContato.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         BotaoAddContato.setText("+ Novo");
         BotaoAddContato.addActionListener(this::BotaoAddContatoActionPerformed);
 
@@ -194,28 +203,28 @@ public class TelaPrincipal extends JanelaBase {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(LabelTitulo)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(LabelDescricao, javax.swing.GroupLayout.DEFAULT_SIZE, 241, Short.MAX_VALUE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(BotaoAddContato))
+                        .addGap(0, 129, Short.MAX_VALUE))
                     .addComponent(CampoPesquisa)
-                    .addComponent(jScrollPane1))
+                    .addComponent(jScrollPane1)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(LabelDescricao, javax.swing.GroupLayout.DEFAULT_SIZE, 338, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(BotaoAddContato)))
                 .addGap(32, 32, 32))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(18, Short.MAX_VALUE)
+                .addContainerGap()
                 .addComponent(LabelTitulo)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(BotaoAddContato)
-                    .addComponent(LabelDescricao))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(CampoPesquisa, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(LabelDescricao)
+                    .addComponent(BotaoAddContato, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(CampoPesquisa, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
                 .addGap(47, 47, 47))
         );
 
@@ -230,39 +239,41 @@ public class TelaPrincipal extends JanelaBase {
     }
     
     // Atualiza a lista de contatos visual
-    public void AtualizarLista(List<Contato> ListaContato){
-        // 1. Primeiro limpa tudo da lista visual
+    public void AtualizarLista(List<Contato> ListaContato) {
         painelConteudo.removeAll();
-        
-        // 2. Pega O texto atualmente escrito do campo de pesquisa 
-        String NomeFiltro = CampoPesquisa.getText();
-        
-        // 3. Percorre cada contato da lista de contatos
-        for (Contato contato : ListaContato) {
-            
-            // 4. Verifica se o contato tem parte do texto da busca OU se está vazio para poder pegar todos os contatos
-            if (contato.getNome().toLowerCase().contains(NomeFiltro.toLowerCase())) {
-            // Instancia o painel que você desenhou visualmente!
-                itemContato novoItem = new itemContato(contato, this);
-                
-                
 
-                // Evita que o BoxLayout estique a altura do card
-                novoItem.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, novoItem.getPreferredSize().height));
+        // 1. Use BoxLayout na vertical para respeitar a altura fixa dos cards
+        painelConteudo.setLayout(new javax.swing.BoxLayout(painelConteudo, javax.swing.BoxLayout.Y_AXIS));
+
+        String NomeFiltro = CampoPesquisa.getText();
+
+        for (Contato contato : ListaContato) {
+            if (contato.getNome().toLowerCase().contains(NomeFiltro.toLowerCase())) {
+                itemContato novoItem = new itemContato(contato, this);
+
+                // 2. Trava a altura em 94px, mas deixa a largura livre (Integer.MAX_VALUE) para acompanhar o scroll
+                novoItem.setPreferredSize(new java.awt.Dimension(0, 74));
+                novoItem.setMinimumSize(new java.awt.Dimension(0, 74));
+                novoItem.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE,74));
+
+                // Alinha o card à esquerda para evitar deslocamentos estranhos no BoxLayout
+                novoItem.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
 
                 painelConteudo.add(novoItem);
-                painelConteudo.add(javax.swing.Box.createRigidArea(new java.awt.Dimension(0, 5))); // Espaço entre cards
-                                
-            } else {
-                // ignora caso o contato tenha nome diferente
-                continue;
+
+                // 3. Adiciona um espaço de 10px abaixo de cada card (substitui o gap do GridLayout)
+                painelConteudo.add(javax.swing.Box.createRigidArea(new java.awt.Dimension(0, 10)));
             }
         }
 
-        // Atualiza os componentes da janela
+        // 4. Empurra todos os cards para o topo caso sobrem espaços vazios embaixo
+        painelConteudo.add(javax.swing.Box.createVerticalGlue());
+
         painelConteudo.revalidate();
-        painelConteudo.repaint(); 
+        painelConteudo.repaint();
     }
+
+
         
     // Retorna um JPanel com os dados de um contato
     private JPanel CriarCaixaContato(Contato contato) {
@@ -301,12 +312,6 @@ public class TelaPrincipal extends JanelaBase {
         novoItem.add(painelBotoes, java.awt.BorderLayout.EAST);
         
         novoItem.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
-        
-        // 3. Limita a altura máxima para não esticar verticalmente, mas deixa a largura livre
-        novoItem.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 85));
-        
-        // Adiciona uma borda cinza ao redor de cada contato (novoItem)
-        novoItem.setBorder(javax.swing.BorderFactory.createLineBorder(java.awt.Color.GRAY));
         
         return novoItem;
     }//GEN-LAST:event_BotaoAddContatoActionPerformed

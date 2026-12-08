@@ -6,7 +6,7 @@ import javax.swing.JPanel;
 public class AvatarCircular extends JPanel {
 
     private String iniciais = "?";
-    private Color corFundo = new Color(52, 152, 219); // Azul padrão
+    private Color corFundo = new Color(211, 84, 0);    // Laranja
 
     public AvatarCircular() {
         setOpaque(false); // Deixa os cantos fora do círculo transparentes
@@ -28,25 +28,9 @@ public class AvatarCircular extends JPanel {
                 this.iniciais = (primeira + ultima).toUpperCase();
             }
         }
-        
-        // Gera uma cor consistente baseada no nome do contato
-        gerarCorPorNome(nome);
         repaint(); // Redesenha o círculo com as novas letras
     }
 
-    private void gerarCorPorNome(String nome) {
-        if (nome == null) return;
-        Color[] paleta = {
-            new Color(41, 128, 185),  // Azul
-            new Color(39, 174, 96),   // Verde
-            new Color(142, 68, 173),  // Roxo
-            new Color(211, 84, 0),    // Laranja
-            new Color(192, 57, 43),   // Vermelho
-            new Color(22, 160, 133)   // Verde Água
-        };
-        int indice = Math.abs(nome.hashCode()) % paleta.length;
-        this.corFundo = paleta[indice];
-    }
 
     @Override
     protected void paintComponent(Graphics g) {
